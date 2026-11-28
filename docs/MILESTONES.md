@@ -49,10 +49,14 @@ Write raw rows immediately after each scenario, then derive paired Speedup and s
 
 Apply the sample-count rules, including the stop conditions when `T256` is above 20 seconds or when 1024 samples are still predicted to finish in under 10 seconds. Run five official repetitions only after the tolerance policy below is closed.
 
+## Supporting work: output correctness infrastructure
+
+Supporting validity components (B1 reference store, deferred validation pool, `OutputCopyGuard`, paired Speedup gating, calibration helpers) are implemented in source as described in [OUTPUT_CORRECTNESS.md](OUTPUT_CORRECTNESS.md). This is **not** a new milestone and **not** completion of Milestones 2–7.
+
 ## Open item: numerical tolerance
 
-The rule for numerical agreement between strategies is not approved.
+Exact `atol` / `rtol` values are not approved.
 
-No factor, absolute floor, or relative floor in earlier drafts is the policy of this study. Official benchmark tables will not be published until that decision is written into the protocol and applied unchanged to the official repetitions. Argmax agreement is a diagnostic, not a substitute for that decision.
+Calibration must be performed and frozen before official benchmarking. Official benchmark tables will not be published until that decision is written into the protocol and applied unchanged to the official repetitions. Argmax agreement is a diagnostic, not a substitute for that decision.
 
-Dataset determinism and Milestone 1's finite-output checks do not close this item.
+Dataset generation and Milestone 1's finite-output checks do not close this item.

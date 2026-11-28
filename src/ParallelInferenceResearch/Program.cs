@@ -1,15 +1,14 @@
 ﻿using System.Reflection;
-using System.Security.Cryptography;
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.ML.OnnxRuntime.Tensors;
+using ParallelInferenceResearch.Inference;
+using ParallelInferenceResearch.Measurement;
+using ParallelInferenceResearch.Model;
+using ParallelInferenceResearch.Validation;
 
-// Milestone 1 only: load ResNet-18, inspect its interface, and run two functional
-// inference checks. This program does not measure performance.
-
-const string ModelSourceUrl =
-    "https://media.githubusercontent.com/media/onnx/models/main/validated/vision/classification/resnet/model/resnet18-v1-7.onnx";
-const string ModelZooPage =
-    "https://github.com/onnx/models/blob/main/validated/vision/classification/resnet/model/resnet18-v1-7.onnx";
+// Milestone 1 verification remains the default mode.
+// Explicit reference create/regenerate and load/repeatability are separate CLI modes.
+// Official benchmarks, dataset generation, and tolerance calibration are not executed here.
 
 try
 {
@@ -23,23 +22,35 @@ catch (Exception ex)
 
 static int Run(string[] args)
 {
-    var modelPath = ResolveModelPath(args);
+    var options = CliOptions.Parse(args);
+    return options.Mode switch
+    {
+        AppMode.Milestone1Verify => RunMilestone1(options),
+        AppMode.CreateReference => RunCreateReference(options, allowReplace: false),
+        AppMode.RegenerateReference => RunCreateReference(options, allowReplace: true),
+        AppMode.LoadReference => RunLoadReference(options),
+        AppMode.CheckRepeatability => RunRepeatability(options),
+        _ => throw new InvalidOperationException($"Unknown mode {options.Mode}.")
+    };
+}
+
+static int RunMilestone1(CliOptions options)
+{
+    var modelPath = ResolveModelPath(options.ModelPath);
     var fileInfo = new FileInfo(modelPath);
-    var sha256 = ComputeSha256(modelPath);
+    var sha256 = ModelContract.ComputeSha256(modelPath);
 
     Console.WriteLine("ONNX Runtime session verification (Milestone 1)");
     Console.WriteLine("This run is a functional check. Elapsed time is not a performance result.");
     Console.WriteLine();
     Console.WriteLine($"Runtime: {Environment.Version}");
-    Console.WriteLine($"ONNX Runtime: {DescribeOnnxRuntime()}");
-    Console.WriteLine($"Model zoo page: {ModelZooPage}");
-    Console.WriteLine($"Download URL: {ModelSourceUrl}");
+    Console.WriteLine($"ONNX Runtime: {ModelContract.DescribeOnnxRuntime()}");
     Console.WriteLine($"Model path: {fileInfo.FullName}");
     Console.WriteLine($"Model size (bytes): {fileInfo.Length}");
     Console.WriteLine($"SHA-256: {sha256}");
     Console.WriteLine();
 
-    using var sessionOptions = CreateSessionOptions();
+    using var sessionOptions = ModelContract.CreateApprovedSessionOptions();
     PrintConfiguration(sessionOptions);
 
     using var session = new InferenceSession(fileInfo.FullName, sessionOptions);
@@ -52,33 +63,159 @@ static int Run(string[] args)
         return 1;
     }
 
-    var inputName = session.InputMetadata.Keys.First();
-    var outputName = session.OutputMetadata.Keys.First();
-    var batch1Passed = RunFunctionalTest(session, inputName, outputName, batchSize: 1, testName: "Test A");
-    var batch8Passed = RunFunctionalTest(session, inputName, outputName, batchSize: 8, testName: "Test B");
+    var contract = ModelContract.FromSession(fileInfo.FullName, session);
+    Console.WriteLine($"Derived inputElementsPerSample: {contract.InputElementsPerSample}");
+    Console.WriteLine($"Derived outputWidth: {contract.OutputWidth}");
+    Console.WriteLine();
+
+    var batch1Passed = RunFunctionalTest(session, contract, batchSize: 1, testName: "Test A");
+    var batch8Passed = RunFunctionalTest(session, contract, batchSize: 8, testName: "Test B");
 
     Console.WriteLine();
     Console.WriteLine(batch1Passed && batch8Passed
         ? "Milestone 1 result: PASS"
         : "Milestone 1 result: FAIL");
+    Console.WriteLine();
+    Console.WriteLine("Correctness infrastructure notes:");
+    Console.WriteLine("  Full correctness validation is deferred and outside timed Execute.");
+    Console.WriteLine("  OutputCopyGuard is a timed-path safety copy helper, not the acceptance test.");
+    Console.WriteLine("  TolerancePolicy is pending calibration (atol/rtol unset).");
+    Console.WriteLine("  Explicit reference modes: --create-reference | --regenerate-reference | --load-reference | --check-repeatability");
 
     return batch1Passed && batch8Passed ? 0 : 1;
 }
 
-static SessionOptions CreateSessionOptions()
+static int RunCreateReference(CliOptions options, bool allowReplace)
 {
-    var options = new SessionOptions
+    Require(options.DatasetPath, "--dataset");
+    Require(options.ReferenceDirectory, "--reference-dir");
+
+    var modelPath = ResolveModelPath(options.ModelPath);
+    using var sessionOptions = ModelContract.CreateApprovedSessionOptions();
+    using var session = new InferenceSession(modelPath, sessionOptions);
+    if (!ValidateInterface(session.InputMetadata, session.OutputMetadata))
     {
-        ExecutionMode = ExecutionMode.ORT_SEQUENTIAL,
-        IntraOpNumThreads = 1,
-        InterOpNumThreads = 1,
-        GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL
+        return 1;
+    }
+
+    var contract = ModelContract.FromSession(modelPath, session);
+    var dataset = FlatFloat32Dataset.Load(options.DatasetPath!, contract.InputElementsPerSample);
+    Console.WriteLine($"Creating B1 reference from dataset SHA-256={dataset.Sha256}, N={dataset.SampleCount}");
+    Console.WriteLine("This is an explicit untimed operation. It is not an official benchmark.");
+
+    var logits = BatchSizeOneExecutor.ExecuteToNewArray(session, contract, dataset);
+    var expectations = BuildExpectations(contract, dataset);
+    using var store = OutputReferenceStore.CreateOrRegenerate(
+        options.ReferenceDirectory!,
+        logits,
+        expectations,
+        allowReplaceExisting: allowReplace);
+
+    Console.WriteLine($"Reference written. binaryFile={store.Metadata.BinaryFile}");
+    Console.WriteLine($"binarySha256={store.BinarySha256}");
+    Console.WriteLine($"manifest={Path.Combine(store.DirectoryPath, OutputReferenceStore.ManifestFileName)}");
+    return 0;
+}
+
+static int RunLoadReference(CliOptions options)
+{
+    Require(options.DatasetPath, "--dataset");
+    Require(options.ReferenceDirectory, "--reference-dir");
+
+    var modelPath = ResolveModelPath(options.ModelPath);
+    using var sessionOptions = ModelContract.CreateApprovedSessionOptions();
+    using var session = new InferenceSession(modelPath, sessionOptions);
+    var contract = ModelContract.FromSession(modelPath, session);
+    var dataset = FlatFloat32Dataset.Load(options.DatasetPath!, contract.InputElementsPerSample);
+    var expectations = BuildExpectations(contract, dataset);
+
+    using var store = OutputReferenceStore.LoadVerified(options.ReferenceDirectory!, expectations);
+    Console.WriteLine("Reference load: PASS");
+    Console.WriteLine($"binarySha256={store.BinarySha256}");
+    Console.WriteLine($"sampleCount={store.SampleCount}");
+    Console.WriteLine($"outputWidth={store.OutputWidth}");
+    return 0;
+}
+
+static int RunRepeatability(CliOptions options)
+{
+    Require(options.DatasetPath, "--dataset");
+    Require(options.ReferenceDirectory, "--reference-dir");
+
+    var modelPath = ResolveModelPath(options.ModelPath);
+    using var sessionOptions = ModelContract.CreateApprovedSessionOptions();
+    using var session = new InferenceSession(modelPath, sessionOptions);
+    var contract = ModelContract.FromSession(modelPath, session);
+    var dataset = FlatFloat32Dataset.Load(options.DatasetPath!, contract.InputElementsPerSample);
+    var expectations = BuildExpectations(contract, dataset);
+
+    using var store = OutputReferenceStore.LoadVerified(options.ReferenceDirectory!, expectations);
+
+    // Independent untimed B1 into a throwaway buffer — never compare the store to itself.
+    var candidate = BatchSizeOneExecutor.ExecuteToNewArray(session, contract, dataset);
+    var policy = TolerancePolicy.Pending;
+    if (options.Atol is not null && options.Rtol is not null)
+    {
+        // Optional probe values for development only; official freeze remains pending.
+        policy = TolerancePolicy.CreateFrozen("cli-probe-not-official", options.Atol.Value, options.Rtol.Value);
+        Console.WriteLine("WARNING: Using CLI probe atol/rtol. This is not an official frozen policy.");
+    }
+
+    var report = OutputComparer.Compare(
+        repetition: -1,
+        scenarioId: ExperimentScenarios.B1,
+        actual: candidate,
+        completeness: BufferCompleteness.Complete,
+        reference: store.Logits,
+        sampleCount: store.SampleCount,
+        outputWidth: store.OutputWidth,
+        policy: policy,
+        referenceBinarySha256: store.BinarySha256);
+
+    Console.WriteLine($"Repeatability status: {report.Status}");
+    Console.WriteLine($"maxAbsDiff={report.MaxAbsDiff}");
+    Console.WriteLine($"bitwiseEqual={report.BitwiseEqual}");
+    Console.WriteLine($"argmaxMismatchCount={report.ArgmaxMismatchCount}");
+    if (report.Message is not null)
+    {
+        Console.WriteLine(report.Message);
+    }
+
+    if (!policy.IsFrozen)
+    {
+        Console.WriteLine("Numerical acceptance not applied because TolerancePolicy is pending calibration.");
+        // Structural completeness of the independent run is still required.
+        return report.ShapeOk && report.AllFinite && report.BufferCompleteness == BufferCompleteness.Complete
+            ? 0
+            : 1;
+    }
+
+    return report.IsSummaryEligible ? 0 : 1;
+}
+
+static ReferenceIdentityExpectations BuildExpectations(ModelContract contract, FlatFloat32Dataset dataset) =>
+    new()
+    {
+        ModelFile = contract.ModelFileName,
+        ModelSha256 = contract.ModelSha256,
+        DatasetSha256 = dataset.Sha256,
+        SampleCount = dataset.SampleCount,
+        OutputWidth = contract.OutputWidth,
+        DatasetSeed = null,
+        DatasetPrngAlgorithm = null,
+        OnnxRuntimeVersion = contract.OnnxRuntimeVersion,
+        DotnetRuntimeVersion = Environment.Version.ToString(),
+        ExecutionProvider = contract.ExecutionProvider,
+        SessionConfiguration = contract.SessionConfiguration,
+        OutputTensorName = contract.OutputName
     };
 
-    // The CPU package's default provider is CPU. This call records that choice
-    // explicitly. useArena 1 is the API default, not an extra tuning sweep.
-    options.AppendExecutionProvider_CPU(1);
-    return options;
+static void Require(string? value, string name)
+{
+    if (string.IsNullOrWhiteSpace(value))
+    {
+        throw new ArgumentException($"Missing required argument {name}.");
+    }
 }
 
 static void PrintConfiguration(SessionOptions options)
@@ -101,26 +238,11 @@ static void PrintMetadata(string role, IReadOnlyDictionary<string, NodeMetadata>
         Console.WriteLine($"  ElementType: {node.ElementType.FullName}");
         Console.WriteLine($"  ElementDataType: {node.ElementDataType}");
         Console.WriteLine($"  IsTensor: {node.IsTensor}");
-        Console.WriteLine($"  Dimensions: [{FormatDimensions(node.Dimensions)}]");
-        Console.WriteLine($"  SymbolicDimensions: [{FormatSymbols(node.SymbolicDimensions)}]");
-        Console.WriteLine($"  BatchDimension: {DescribeBatchDimension(node)}");
+        Console.WriteLine($"  Dimensions: [{string.Join(", ", node.Dimensions)}]");
+        Console.WriteLine($"  SymbolicDimensions: [{string.Join(", ", node.SymbolicDimensions.Select(s => string.IsNullOrEmpty(s) ? "\"\"" : s))}]");
     }
 
     Console.WriteLine();
-}
-
-static string DescribeBatchDimension(NodeMetadata node)
-{
-    if (!node.IsTensor || node.Dimensions.Length == 0)
-    {
-        return "not a ranked tensor";
-    }
-
-    var numeric = node.Dimensions[0];
-    var symbolic = BatchSymbol(node);
-    return IsDynamicBatch(node)
-        ? $"dynamic (numeric={numeric}, symbolic={DisplaySymbol(symbolic)})"
-        : $"fixed (numeric={numeric})";
 }
 
 static bool ValidateInterface(
@@ -135,20 +257,8 @@ static bool ValidateInterface(
     }
     else
     {
-        ValidateTensor(
-            "Input",
-            inputs.Single().Value,
-            expectedRank: 4,
-            fixedDimensions: [3, 224, 224],
-            expectedShape: "[N, 3, 224, 224]",
-            failures);
-        ValidateTensor(
-            "Output",
-            outputs.Single().Value,
-            expectedRank: 2,
-            fixedDimensions: [1000],
-            expectedShape: "[N, 1000]",
-            failures);
+        ValidateTensor("Input", inputs.Single().Value, 4, [3, 224, 224], "[N, 3, 224, 224]", failures);
+        ValidateTensor("Output", outputs.Single().Value, 2, [1000], "[N, 1000]", failures);
     }
 
     if (failures.Count == 0)
@@ -189,9 +299,8 @@ static void ValidateTensor(
     var dimensions = node.Dimensions;
     if (dimensions.Length != expectedRank)
     {
-        failures.Add(
-            $"{role} rank is {dimensions.Length}; expected {expectedRank} for {expectedShape}.");
-        failures.Add($"{role} shape [{FormatDimensions(dimensions)}] is not compatible with {expectedShape}.");
+        failures.Add($"{role} rank is {dimensions.Length}; expected {expectedRank} for {expectedShape}.");
+        failures.Add($"{role} shape [{string.Join(", ", dimensions)}] is not compatible with {expectedShape}.");
     }
     else
     {
@@ -201,72 +310,49 @@ static void ValidateTensor(
             var expected = fixedDimensions[index];
             if (actual != expected)
             {
-                var shown = actual < 0 ? $"dynamic ({actual})" : actual.ToString();
-                failures.Add($"{role} dimension {index + 1} is {shown}; expected {expected}.");
+                failures.Add($"{role} dimension {index + 1} is {actual}; expected {expected}.");
             }
         }
     }
 
-    if (!IsDynamicBatch(node))
+    var symbolic = node.SymbolicDimensions.Length > 0 ? node.SymbolicDimensions[0] : "";
+    var dynamicBatch = !string.IsNullOrEmpty(symbolic) || (dimensions.Length > 0 && dimensions[0] < 0);
+    if (!dynamicBatch)
     {
-        var shown = dimensions.Length == 0 ? "missing" : $"fixed at {dimensions[0]}";
-        failures.Add($"{role} batch dimension is {shown}; expected a dynamic batch dimension.");
+        failures.Add($"{role} batch dimension is fixed; expected a dynamic batch dimension.");
     }
 }
 
-static bool IsDynamicBatch(NodeMetadata node)
-{
-    if (node.Dimensions.Length == 0)
-    {
-        return false;
-    }
-
-    return !string.IsNullOrEmpty(BatchSymbol(node)) || node.Dimensions[0] < 0;
-}
-
-static string BatchSymbol(NodeMetadata node) =>
-    node.SymbolicDimensions.Length > 0 ? node.SymbolicDimensions[0] : "";
-
-static bool RunFunctionalTest(
-    InferenceSession session,
-    string inputName,
-    string outputName,
-    int batchSize,
-    string testName)
+static bool RunFunctionalTest(InferenceSession session, ModelContract contract, int batchSize, string testName)
 {
     Console.WriteLine($"{testName} — batch size {batchSize}");
     try
     {
-        var values = CreateFunctionalInput(batchSize);
-        var input = new DenseTensor<float>(values, [batchSize, 3, 224, 224]);
+        var values = CreateFunctionalInput(batchSize, contract.InputElementsPerSample);
+        var input = new DenseTensor<float>(values, [batchSize, contract.Channels, contract.Height, contract.Width]);
         var inputs = new List<NamedOnnxValue>
         {
-            NamedOnnxValue.CreateFromTensor(inputName, input)
+            NamedOnnxValue.CreateFromTensor(contract.InputName, input)
         };
 
         using var results = session.Run(inputs);
-        var output = results.Single(result => result.Name == outputName).AsTensor<float>();
-        var shapeMatches = output.Rank == 2
-            && output.Dimensions[0] == batchSize
-            && output.Dimensions[1] == 1000;
-        var allFinite = true;
-        foreach (var value in output)
-        {
-            if (!float.IsFinite(value))
-            {
-                allFinite = false;
-                break;
-            }
-        }
+        var destination = new float[batchSize * contract.OutputWidth];
+        Array.Fill(destination, float.NaN);
+        OutputCopyGuard.CopyVerified(
+            results,
+            contract.OutputName,
+            expectedBatchSize: batchSize,
+            outputWidth: contract.OutputWidth,
+            destination: destination,
+            destinationSampleOffset: 0);
 
-        Console.WriteLine($"  Output name: {outputName}");
-        Console.WriteLine($"  Output shape: [{string.Join(", ", output.Dimensions.ToArray())}]");
-        Console.WriteLine($"  Output length: {output.Length}");
-        Console.WriteLine($"  Shape check: {(shapeMatches ? "PASS" : "FAIL")}");
+        var allFinite = destination.All(float.IsFinite);
+        Console.WriteLine($"  Output name: {contract.OutputName}");
+        Console.WriteLine($"  Output length: {destination.Length}");
+        Console.WriteLine($"  CopyGuard + shape: PASS");
         Console.WriteLine($"  Finite check: {(allFinite ? "PASS" : "FAIL")}");
-        var passed = shapeMatches && allFinite;
-        Console.WriteLine($"  {testName}: {(passed ? "PASS" : "FAIL")}");
-        return passed;
+        Console.WriteLine($"  {testName}: {(allFinite ? "PASS" : "FAIL")}");
+        return allFinite;
     }
     catch (Exception ex)
     {
@@ -276,11 +362,9 @@ static bool RunFunctionalTest(
     }
 }
 
-// Deterministic values for this feasibility check only.
-// The official experiment dataset and its seed belong to a later milestone.
-static float[] CreateFunctionalInput(int batchSize)
+static float[] CreateFunctionalInput(int batchSize, int elementsPerSample)
 {
-    var values = new float[batchSize * 3 * 224 * 224];
+    var values = new float[batchSize * elementsPerSample];
     for (var i = 0; i < values.Length; i++)
     {
         var mixed = (uint)(i * 1103515245 + 12345);
@@ -290,11 +374,11 @@ static float[] CreateFunctionalInput(int batchSize)
     return values;
 }
 
-static string ResolveModelPath(string[] args)
+static string ResolveModelPath(string? explicitPath)
 {
-    if (args.Length > 0)
+    if (!string.IsNullOrWhiteSpace(explicitPath))
     {
-        var requested = Path.GetFullPath(args[0]);
+        var requested = Path.GetFullPath(explicitPath);
         if (!File.Exists(requested))
         {
             throw new FileNotFoundException("The model path argument does not exist.", requested);
@@ -313,33 +397,120 @@ static string ResolveModelPath(string[] args)
     }
 
     throw new FileNotFoundException(
-        "Could not find models/resnet18-v1-7.onnx. Pass the model path as the first argument.");
+        "Could not find models/resnet18-v1-7.onnx. Pass --model <path>.");
 }
 
-static string ComputeSha256(string path)
+enum AppMode
 {
-    using var stream = File.OpenRead(path);
-    var hash = SHA256.HashData(stream);
-    return Convert.ToHexString(hash).ToLowerInvariant();
+    Milestone1Verify,
+    CreateReference,
+    RegenerateReference,
+    LoadReference,
+    CheckRepeatability
 }
 
-static string DescribeOnnxRuntime()
+sealed class CliOptions
 {
-    var assembly = typeof(InferenceSession).Assembly;
-    var informational = assembly
-        .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
-        ?.InformationalVersion;
-    var version = assembly.GetName().Version?.ToString() ?? "unknown";
-    return string.IsNullOrWhiteSpace(informational)
-        ? version
-        : $"{version} ({informational})";
+    public AppMode Mode { get; init; } = AppMode.Milestone1Verify;
+    public string? ModelPath { get; init; }
+    public string? DatasetPath { get; init; }
+    public string? ReferenceDirectory { get; init; }
+    public double? Atol { get; init; }
+    public double? Rtol { get; init; }
+
+    public static CliOptions Parse(string[] args)
+    {
+        var mode = AppMode.Milestone1Verify;
+        string? model = null;
+        string? dataset = null;
+        string? referenceDir = null;
+        double? atol = null;
+        double? rtol = null;
+
+        for (var i = 0; i < args.Length; i++)
+        {
+            var arg = args[i];
+            switch (arg)
+            {
+                case "--create-reference":
+                    mode = AppMode.CreateReference;
+                    break;
+                case "--regenerate-reference":
+                    mode = AppMode.RegenerateReference;
+                    break;
+                case "--load-reference":
+                    mode = AppMode.LoadReference;
+                    break;
+                case "--check-repeatability":
+                    mode = AppMode.CheckRepeatability;
+                    break;
+                case "--model":
+                    model = RequireValue(args, ref i, arg);
+                    break;
+                case "--dataset":
+                    dataset = RequireValue(args, ref i, arg);
+                    break;
+                case "--reference-dir":
+                    referenceDir = RequireValue(args, ref i, arg);
+                    break;
+                case "--atol":
+                    atol = double.Parse(RequireValue(args, ref i, arg));
+                    break;
+                case "--rtol":
+                    rtol = double.Parse(RequireValue(args, ref i, arg));
+                    break;
+                case "--help":
+                case "-h":
+                    PrintHelp();
+                    Environment.Exit(0);
+                    break;
+                default:
+                    if (!arg.StartsWith('-') && model is null && mode == AppMode.Milestone1Verify)
+                    {
+                        model = arg;
+                    }
+                    else
+                    {
+                        throw new ArgumentException($"Unknown argument: {arg}");
+                    }
+
+                    break;
+            }
+        }
+
+        return new CliOptions
+        {
+            Mode = mode,
+            ModelPath = model,
+            DatasetPath = dataset,
+            ReferenceDirectory = referenceDir,
+            Atol = atol,
+            Rtol = rtol
+        };
+    }
+
+    private static string RequireValue(string[] args, ref int index, string name)
+    {
+        if (index + 1 >= args.Length)
+        {
+            throw new ArgumentException($"Missing value for {name}.");
+        }
+
+        index++;
+        return args[index];
+    }
+
+    private static void PrintHelp()
+    {
+        Console.WriteLine("ParallelInferenceResearch");
+        Console.WriteLine("  (default)                 Milestone 1 model verification");
+        Console.WriteLine("  --create-reference        Explicit B1 reference creation");
+        Console.WriteLine("  --regenerate-reference    Explicit B1 reference replacement");
+        Console.WriteLine("  --load-reference          Fail-closed reference load");
+        Console.WriteLine("  --check-repeatability     Independent B1 vs stored reference");
+        Console.WriteLine("  --model <path>            ONNX model path");
+        Console.WriteLine("  --dataset <path>          Existing float32 NCHW dataset file");
+        Console.WriteLine("  --reference-dir <path>    Directory for reference-b1 artifacts");
+        Console.WriteLine("  --atol / --rtol           Optional probe values for repeatability only");
+    }
 }
-
-static string FormatDimensions(int[] dimensions) =>
-    dimensions.Length == 0 ? "" : string.Join(", ", dimensions);
-
-static string FormatSymbols(string[] symbols) =>
-    symbols.Length == 0 ? "" : string.Join(", ", symbols.Select(DisplaySymbol));
-
-static string DisplaySymbol(string symbol) =>
-    string.IsNullOrEmpty(symbol) ? "\"\"" : symbol;

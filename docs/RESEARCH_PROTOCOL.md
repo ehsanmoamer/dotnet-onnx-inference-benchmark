@@ -161,7 +161,7 @@ The planned metrics are:
 | Total elapsed time | Timed `Execute` duration for the full workload |
 | Throughput | Successfully processed samples divided by elapsed time, in samples per second. The divisor is the sample count, not the number of batches or calls |
 | Paired Speedup | Sequential elapsed time from the same repetition divided by the scenario elapsed time |
-| Numerical agreement | Comparison of output values against the Sequential outputs from the same repetition, using the tolerance policy once that policy exists |
+| Numerical agreement | Comparison of output values against the **B1** reference store, using one common tolerance policy once that policy is calibrated and frozen |
 | Argmax agreement | Per-sample argmax comparison, stored as a diagnostic and not used as the sole acceptance rule |
 | GC and memory diagnostics | Collection counts, allocated bytes, and working set observed around the timed call |
 
@@ -173,12 +173,14 @@ Three different requirements must stay separate:
 
 | Concern | Meaning | Current state |
 |---|---|---|
-| Determinism | The same seed and the same specified generator produce the same dataset | The generator algorithm is not yet specified |
+| Determinism | The same seed and the same specified generator produce the same dataset | Official dataset generation is not part of the current validation-infrastructure delivery; when a fixed dataset file is used, its SHA-256 is the identity control |
 | Functional correctness | The call returns the expected shape and finite values | Demonstrated in Milestone 1 for batch sizes 1 and 8 on the functional inputs only |
-| Numerical agreement | Outputs from different strategies agree within a stated tolerance | Open. No tolerance is approved |
+| Numerical agreement | Outputs from different strategies agree with the **B1** reference within a stated tolerance | Infrastructure implemented; **atol/rtol remain pending calibration** |
 
-**Numerical tolerance is an open research-protocol decision.**
+**S1** remains the Performance Speedup baseline. **B1** is the Output Correctness Reference.
 
-Earlier planning discussed a multiplicative factor and a relative-error floor. Those proposals are not an approved policy. They must not be described as the rule of the study, and they must not be adjusted after official outputs have been inspected. Argmax agreement remains a diagnostic. It is not the sole correctness criterion.
+Implementation details (reference store, locks, Option C buffer pool, `OutputCopyGuard` versus deferred validation, failure-handling primitives versus deferred hybrid study-loop orchestration, paired Speedup gating, and CLI commands) are documented in [OUTPUT_CORRECTNESS.md](OUTPUT_CORRECTNESS.md).
+
+**Numerical tolerance values are still an open research-protocol decision.** They must be calibrated and frozen before official benchmarking, using the same hardware, .NET, and ONNX Runtime as official runs. Do not multiply observed scenario errors to invent thresholds. Bitwise equality and Top-1 agreement remain diagnostics only.
 
 No official benchmark may be reported until the tolerance policy is resolved. A table of elapsed times without an accepted rule for output agreement would not meet the protocol.

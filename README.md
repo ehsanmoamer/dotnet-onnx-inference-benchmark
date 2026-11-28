@@ -73,6 +73,7 @@ ParallelInferenceResearch.slnx
 
 - [Research overview](docs/RESEARCH_OVERVIEW.md)
 - [Research protocol](docs/RESEARCH_PROTOCOL.md)
+- [Output correctness implementation](docs/OUTPUT_CORRECTNESS.md)
 - [Experimental environment](docs/EXPERIMENTAL_ENVIRONMENT.md)
 - [Milestones](docs/MILESTONES.md)
 - [References](docs/REFERENCES.md)
@@ -145,9 +146,9 @@ The inputs for those two checks are a local functional generator. They are not t
 ## What this repository does not yet contain
 
 - No official benchmark and no performance findings.
-- No Sequential, Concurrent, or Batch benchmark implementation.
-- No official dataset.
-- No approved numerical tolerance for cross-strategy output comparison.
+- No complete Sequential / Concurrent / Batch timed study runner (strategy suite still pending later milestones).
+- No official dataset generation in this delivery.
+- No frozen numerical `atol`/`rtol` values (calibration pending).
 - No presentation slides.
 
-The planned order of work is in [docs/MILESTONES.md](docs/MILESTONES.md).
+Supporting output-correctness infrastructure is present; see [docs/OUTPUT_CORRECTNESS.md](docs/OUTPUT_CORRECTNESS.md). The planned order of work is in [docs/MILESTONES.md](docs/MILESTONES.md).
