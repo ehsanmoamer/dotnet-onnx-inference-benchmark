@@ -24,3 +24,7 @@ Desktop.ini
 
 # ONNX model binaries are downloaded separately. See README.md.
 models/*.onnx
+
+# Local notes that are not part of the published repository.
+Docs/*.docx
+docs/*.docx

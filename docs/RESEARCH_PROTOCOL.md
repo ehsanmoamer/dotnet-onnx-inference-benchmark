@@ -1,0 +1,184 @@
+# Research Protocol
+
+This page records the approved protocol for the benchmark that has not yet been run. Milestone 1 implemented only model loading, interface validation, and two functional inference checks. It did not implement this protocol.
+
+Where a rule is still undecided, this page says so. In particular, the numerical tolerance used to accept or reject cross-strategy outputs is an open research-protocol decision.
+
+Related pages: [overview](RESEARCH_OVERVIEW.md), [environment](EXPERIMENTAL_ENVIRONMENT.md), [milestones](MILESTONES.md), [references](REFERENCES.md).
+
+## Model
+
+| Item | Approved value |
+|---|---|
+| Source | ONNX Model Zoo ResNet-18 v1 |
+| File | `resnet18-v1-7.onnx` |
+| Input | `float32[N, 3, 224, 224]` |
+| Output | `float32[N, 1000]` |
+| Batch axis | Dynamic Batch |
+
+Milestone 1 observed input `data` with dimensions `[-1, 3, 224, 224]` and symbolic name `N`, and output `resnetv15_dense0_fwd` with dimensions `[-1, 1000]` and symbolic name `N`. The file hash is recorded in the [repository README](../README.md). The model file is not modified.
+
+## Runtime
+
+| Item | Approved value |
+|---|---|
+| Package | `Microsoft.ML.OnnxRuntime` 1.32.0 |
+| Application | .NET 10, C# |
+| Target | `net10.0` |
+| Execution provider | CPU only |
+| Execution mode | `ORT_SEQUENTIAL` |
+| Intra-op threads | 1 |
+| Inter-op threads | 1 |
+| Graph optimization | `ORT_ENABLE_ALL` |
+
+Intra-op parallelism is parallelism inside one operator. Inter-op parallelism is parallelism across operators, and ONNX Runtime creates that thread pool when execution mode is parallel. This study keeps both controls fixed so they are not confused with request-level concurrency.
+
+Request-level concurrency means several callers invoke `Run` on one shared `InferenceSession`. Batch execution means one caller invokes `Run` with a first dimension greater than 1. Those are the factors under study. They are not intra-op thread counts.
+
+The Milestone 1 program selects the CPU provider with `AppendExecutionProvider_CPU(1)`. In the 1.32 API, the argument `1` means the CPU arena is used. That is the session configuration already in the program. It is not a separate tuning experiment.
+
+## Eight approved scenarios
+
+| ID | Strategy | Workers | Batch size |
+|---|---|---:|---:|
+| S1 | Sequential | 1 | 1 |
+| C2 | Concurrent | 2 | 1 |
+| C4 | Concurrent | 4 | 1 |
+| C8 | Concurrent | 8 | 1 |
+| B1 | Batch | 1 | 1 |
+| B8 | Batch | 1 | 8 |
+| B16 | Batch | 1 | 16 |
+| B32 | Batch | 1 | 32 |
+
+S1 is the baseline: one caller and one sample per `Run`.
+
+C2, C4, and C8 are request-level worker counts. C8 means eight request-level workers. Eight is greater than the six physical Performance-cores on the development processor. The Windows thread pool schedules those workers. The protocol does not assign workers to Performance-cores or Efficient-cores, does not record that placement, and does not claim it.
+
+B8, B16, and B32 ask whether a larger Batch changes total time. B1 uses the Batch code path with one sample. Its purpose is to show the cost of that path when the batch size is 1, so a later difference at batch size 8, 16, or 32 can be read against B1 as well as against S1. B1 is not a second name for S1.
+
+Every scenario processes the same final sample count `N` and the same samples. `N` is a multiple of 32, so every worker count and every batch size divides the workload with no remainder.
+
+These scenarios are approved and not implemented.
+
+## Dataset
+
+The official inputs are synthetic `float32` tensors in NCHW layout. One sample is `3 * 224 * 224` values. Sample `n` occupies a contiguous region of the flat buffer.
+
+Approved generation rules:
+
+- Data seed: `20261127`. This seed is only for the inputs. Scenario-order seeds are separate.
+- Sample order: `n = 0, 1, ..., N - 1`.
+- Each sample consumes exactly 150,528 draws, in index order.
+- Each draw is mapped into the half-open interval `[-2, 2)`.
+- The same seed and the same rules are used for every dataset size. After the final `N` is chosen, the official dataset is generated again from sample 0. It is not formed by appending to the pilot file.
+- Under a generator that consumes a fixed number of draws per sample, the first 256 samples of a larger dataset are the pilot samples. The official runs still read the newly written final file.
+- All official scenarios use that one file. A hash mismatch stops the run.
+
+**Open implementation requirement.** The exact pseudorandom algorithm is not selected in this document. The implementation must specify the algorithm before any official dataset is generated. Until that specification exists, the dataset is not reproducible and must not be treated as fixed.
+
+The Milestone 1 functional checks use a different local generator. Those values are not the official dataset.
+
+### Pilot sample count
+
+The pilot dataset of 256 samples is only for the first Sequential timing, called `T256`. It is not the official dataset unless the final `N` is 256, in which case the official file is still generated from the rules above.
+
+Allowed values of `N` are the multiples of 32 from 256 through 1024. The target window for one Sequential execution is 10 to 20 seconds. The aim point inside that window is 15 seconds. Define `predicted(N) = T256 * (N / 256)`.
+
+1. Generate the 256-sample pilot dataset and measure `T256` with Sequential execution.
+2. If `T256` is above 20 seconds, stop. No allowed `N` can enter the window, because `N` cannot be reduced below 256. Do not change the model or the scenario list.
+3. If `T256 * 4`, the predicted duration at 1024 samples, is below 10 seconds, stop and reassess. Do not change the model, the limits 256 and 1024, or the scenario list.
+4. Otherwise set `N1` to the allowed `N` that minimizes the absolute difference between `predicted(N)` and 15 seconds, among values whose prediction lies inside 10 to 20 seconds.
+5. Generate the full dataset at `N1` and measure Sequential time `T1` on that file. Discard those output values. This run only checks duration.
+6. If `T1` is inside 10 to 20 seconds, freeze `N1` and that file. A duration inside the window is accepted even when it is not equal to the linear prediction.
+7. If `T1` is outside the window, recalculate from the measured duration, with midpoint rounding away from zero:
+
+   `N2 = clamp(32 * round((N1 * 15 / T1) / 32), 256, 1024)`
+
+   Do not adjust `N` by a single step of 32 samples.
+8. If `N2` equals `N1`, or if `T1 * (N2 / N1)` is outside 10 to 20 seconds because of the clamp, stop and reassess.
+9. Otherwise generate the dataset at `N2` and measure `T2`. If `T2` is inside the window, freeze `N2`. If it is outside, stop. There is no further candidate.
+
+A stop does not silently change the model, the sample-count limits, or the eight scenarios. Continuing outside the window requires an explicit later decision.
+
+## Execution and measurement
+
+One shared `InferenceSession` is used for all scenarios. Mutable input and output buffers are private to the caller that writes them. `Run` is not wrapped in an additional lock.
+
+- Sequential: one inference call per sample.
+- Concurrent: one inference call per sample. The sample range is split into contiguous partitions, one partition per worker. The specified worker count is the number of `Task.Run` items. `Task.WaitAll` waits for them. That task creation and wait are inside the timed `Execute` method. An untimed warm-up uses the same pattern before the timed call. No long-lived worker pool is introduced.
+- Batch: one inference call per batch. Preparing the batch is inside the timed region. If the samples are already contiguous, preparation is the view over those samples. If the API requires a copy, that copy is inside the timed region. No extra copy is added only to create work.
+
+The primary duration is the wall-clock time of `Execute`.
+
+Included in that time:
+
+- Tensor creation or wrapping.
+- Batch preparation.
+- `InferenceSession.Run`.
+- Writing outputs into the result buffer.
+- Disposal of per-call runtime values.
+- For Concurrent scenarios, `Task.Run` and `Task.WaitAll`.
+
+Excluded from that time:
+
+- Model loading and session construction.
+- Dataset generation and dataset loading.
+- The fixed preparation interval and the per-scenario warm-up.
+- Argmax calculation.
+- Numerical comparison and other correctness analysis.
+- CSV writing and summary generation.
+
+Official execution, after `N` and the tolerance policy are fixed:
+
+- Five repetitions.
+- Scenario order randomized inside each repetition. The order seed is `20261127 + repetition`, recorded with the run, and kept separate from the data seed.
+- A warm-up of the same strategy before its timed call.
+- The machine on AC power, with Windows set to Best Performance. The active power source is recorded. The operator records the power mode. Reading a power-scheme identifier does not by itself prove the position of the performance slider.
+- A fixed untimed Sequential preparation of 60 seconds before the official repetitions. This preparation moves the run away from a cold start. It does not establish that temperature or frequency stayed constant.
+- No affinity pinning and no forced change to turbo behavior.
+- No claim about which core executed which worker.
+
+Preparation and environment details are recorded with the run. They are conditions, not performance results.
+
+Raw rows are written as soon as a scenario finishes and are not edited later. A raw row contains the observed configuration and the measured elapsed time, plus direct diagnostics such as garbage-collection counts and working set. Paired Speedup is calculated only after every scenario in that repetition has a raw row, using the Sequential time from the same repetition:
+
+`paired speedup = elapsed time of S1 in repetition r / elapsed time of the scenario in repetition r`
+
+Derived tables are written separately. Summary statistics are computed from the raw elapsed times and those derived speedups. The raw file remains unchanged.
+
+Planned locations, currently empty:
+
+- [results/raw/](../results/raw/) for raw measurements.
+- [results/processed/](../results/processed/) for derived speedups and summaries.
+- [results/figures/](../results/figures/) for later figures.
+
+## Metrics
+
+The planned metrics are:
+
+| Metric | Definition |
+|---|---|
+| Total elapsed time | Timed `Execute` duration for the full workload |
+| Throughput | Successfully processed samples divided by elapsed time, in samples per second. The divisor is the sample count, not the number of batches or calls |
+| Paired Speedup | Sequential elapsed time from the same repetition divided by the scenario elapsed time |
+| Numerical agreement | Comparison of output values against the Sequential outputs from the same repetition, using the tolerance policy once that policy exists |
+| Argmax agreement | Per-sample argmax comparison, stored as a diagnostic and not used as the sole acceptance rule |
+| GC and memory diagnostics | Collection counts, allocated bytes, and working set observed around the timed call |
+
+No values of these metrics exist. Milestone 1 did not time the workload for comparison.
+
+## Correctness and tolerance
+
+Three different requirements must stay separate:
+
+| Concern | Meaning | Current state |
+|---|---|---|
+| Determinism | The same seed and the same specified generator produce the same dataset | The generator algorithm is not yet specified |
+| Functional correctness | The call returns the expected shape and finite values | Demonstrated in Milestone 1 for batch sizes 1 and 8 on the functional inputs only |
+| Numerical agreement | Outputs from different strategies agree within a stated tolerance | Open. No tolerance is approved |
+
+**Numerical tolerance is an open research-protocol decision.**
+
+Earlier planning discussed a multiplicative factor and a relative-error floor. Those proposals are not an approved policy. They must not be described as the rule of the study, and they must not be adjusted after official outputs have been inspected. Argmax agreement remains a diagnostic. It is not the sole correctness criterion.
+
+No official benchmark may be reported until the tolerance policy is resolved. A table of elapsed times without an accepted rule for output agreement would not meet the protocol.
