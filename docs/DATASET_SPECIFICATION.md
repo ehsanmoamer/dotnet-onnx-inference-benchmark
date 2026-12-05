@@ -1,6 +1,6 @@
 # Dataset Specification
 
-This page records the approved synthetic dataset format and generator for the research protocol. It does **not** claim that Pilot-256 or any official dataset has been generated.
+This page records the approved synthetic dataset format and generator for the research protocol. Pilot-256 has been generated and verified; see [PILOT256.md](PILOT256.md). Official final-`N` datasets are not claimed here.
 
 Related: [Milestone 2 execution plan](MILESTONE2_EXECUTION_PLAN.md), [research protocol](RESEARCH_PROTOCOL.md).
 
@@ -89,3 +89,16 @@ Source:
 - `src/ParallelInferenceResearch/Dataset/DatasetMetadata.cs`
 
 Loader for existing files remains `Model/FlatFloat32Dataset.cs`.
+
+## Pilot-256 artifact
+
+Pilot-256 has been generated and verified. See [PILOT256.md](PILOT256.md) for path, SHA-256, and verification results.
+
+| Item | Value |
+|---|---|
+| Binary | `results/datasets/pilot-256.bin` (Git-ignored) |
+| Sidecar | `results/datasets/pilot-256.meta.json` |
+| Bytes | 154140672 |
+| SHA-256 | `b88464a067483b691b1331038ba751a31c64b84672501d8387540e5ba0d592ba` |
+
+No timing experiment was performed when this pilot file was created.
