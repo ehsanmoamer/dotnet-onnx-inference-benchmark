@@ -61,7 +61,7 @@ Inside the initial study:
 - CPU execution only.
 - Intra-op threads and inter-op threads fixed at 1, and execution mode fixed at `ORT_SEQUENTIAL`.
 - Eight scenarios, listed in the protocol.
-- A synthetic dataset whose exact pseudorandom algorithm must still be specified in the implementation.
+- A synthetic dataset whose PRNG (PCG-XSH-RR 32) and float mapping are approved; generator implementation remains Milestone 2 work (see [MILESTONE2_EXECUTION_PLAN.md](MILESTONE2_EXECUTION_PLAN.md)).
 - Five official repetitions after a pilot chooses the sample count.
 
 Outside the initial study:

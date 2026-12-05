@@ -66,29 +66,44 @@ The official inputs are synthetic `float32` tensors in NCHW layout. One sample i
 
 Approved generation rules:
 
-- Data seed: `20261127`. This seed is only for the inputs. Scenario-order seeds are separate.
+- Data seed / InitState: `20261127`. This seed is only for the inputs. Scenario-order seeds are separate.
 - Sample order: `n = 0, 1, ..., N - 1`.
 - Each sample consumes exactly 150,528 draws, in index order.
 - Each draw is mapped into the half-open interval `[-2, 2)`.
 - The same seed and the same rules are used for every dataset size. After the final `N` is chosen, the official dataset is generated again from sample 0. It is not formed by appending to the pilot file.
 - Under a generator that consumes a fixed number of draws per sample, the first 256 samples of a larger dataset are the pilot samples. The official runs still read the newly written final file.
 - All official scenarios use that one file. A hash mismatch stops the run.
+- Binary dataset files are stored outside Git or under a Git-ignored path. Specifications, sidecars, and SHA-256 identity records belong in the repository as appropriate. SHA-256 covers the exact complete on-disk binary file bytes. Fail closed on missing required metadata, wrong length, or hash mismatch.
 
-**Open implementation requirement.** The exact pseudorandom algorithm is not selected in this document. The implementation must specify the algorithm before any official dataset is generated. Until that specification exists, the dataset is not reproducible and must not be treated as fixed.
+**Approved PRNG (explicit researcher decision).** Algorithm: **PCG-XSH-RR 32** with 64-bit state. Multiplier `6364136223846793005`. InitState / seed `20261127`. InitSequence `54`. Increment `(InitSequence << 1) | 1`. Use the standard PCG initialization procedure and standard `pcg32_random_r` output step. Use unchecked integer arithmetic in C#. Do **not** substitute `System.Random`.
+
+Approved initialization order: (1) state ← 0; (2) set increment from InitSequence; (3) generate one output; (4) state ← state + InitState; (5) generate one more output.
+
+**Approved float32 mapping (exact order).** For each uint32 output `r`:
+
+```text
+uint mantissa = r >> 8;
+float u = mantissa * (1.0f / 16777216.0f);
+float x = (u * 4.0f) - 2.0f;
+```
+
+Use IEEE-754 binary32. Range `[-2, 2)`. Full constants and the Milestone 2 work packages are recorded in [MILESTONE2_EXECUTION_PLAN.md](MILESTONE2_EXECUTION_PLAN.md). Implementation of the generator is not authorized by documentation alone.
 
 The Milestone 1 functional checks use a different local generator. Those values are not the official dataset.
 
 ### Pilot sample count
 
-The pilot dataset of 256 samples is only for the first Sequential timing, called `T256`. It is not the official dataset unless the final `N` is 256, in which case the official file is still generated from the rules above.
+The pilot dataset of 256 samples is only for the first Sequential **duration-estimation** timing, called `T256`. It is not the official dataset unless the final `N` is 256, in which case the official file is still generated from the rules above. `T256`, `T1`, and `T2` are not official S1 benchmark repetitions, not performance findings, and not paired Speedup inputs. **S1** remains the official Performance Speedup baseline for the official campaign.
 
-Allowed values of `N` are the multiples of 32 from 256 through 1024. The target window for one Sequential execution is 10 to 20 seconds. The aim point inside that window is 15 seconds. Define `predicted(N) = T256 * (N / 256)`.
+Pilot duration measurements use AC power and Windows Best Performance, consistent with the official benchmark environment, and record relevant environment details.
 
-1. Generate the 256-sample pilot dataset and measure `T256` with Sequential execution.
+Allowed values of `N` are the multiples of 32 from 256 through 1024. The target window for one Sequential duration-estimation execution is 10 to 20 seconds. The aim point inside that window is 15 seconds. Define `predicted(N) = T256 * (N / 256)`.
+
+1. Generate the 256-sample pilot dataset and measure `T256` with the limited Sequential duration-estimation path.
 2. If `T256` is above 20 seconds, stop. No allowed `N` can enter the window, because `N` cannot be reduced below 256. Do not change the model or the scenario list.
 3. If `T256 * 4`, the predicted duration at 1024 samples, is below 10 seconds, stop and reassess. Do not change the model, the limits 256 and 1024, or the scenario list.
-4. Otherwise set `N1` to the allowed `N` that minimizes the absolute difference between `predicted(N)` and 15 seconds, among values whose prediction lies inside 10 to 20 seconds.
-5. Generate the full dataset at `N1` and measure Sequential time `T1` on that file. Discard those output values. This run only checks duration.
+4. Otherwise consider all allowed `N` values whose `predicted(N)` lies inside 10 to 20 seconds. **If no allowed `N` produces a predicted duration within `[10, 20]` seconds, stop and reassess** — do not select an `N` outside the permitted predicted-duration window. Otherwise set `N1` to the candidate that minimizes the absolute difference between `predicted(N)` and 15 seconds. **If two permitted values are equally close to 15 seconds, select the smaller `N`.**
+5. Generate the full dataset at `N1` from sample zero and measure Sequential duration-estimation time `T1` on that file. Discard those output values. This run only checks duration.
 6. If `T1` is inside 10 to 20 seconds, freeze `N1` and that file. A duration inside the window is accepted even when it is not equal to the linear prediction.
 7. If `T1` is outside the window, recalculate from the measured duration, with midpoint rounding away from zero:
 
@@ -96,9 +111,11 @@ Allowed values of `N` are the multiples of 32 from 256 through 1024. The target 
 
    Do not adjust `N` by a single step of 32 samples.
 8. If `N2` equals `N1`, or if `T1 * (N2 / N1)` is outside 10 to 20 seconds because of the clamp, stop and reassess.
-9. Otherwise generate the dataset at `N2` and measure `T2`. If `T2` is inside the window, freeze `N2`. If it is outside, stop. There is no further candidate.
+9. Otherwise generate the dataset at `N2` from sample zero and measure `T2`. If `T2` is inside the window, freeze `N2`. If it is outside, stop. There is no further candidate (`N3` is not permitted).
 
 A stop does not silently change the model, the sample-count limits, or the eight scenarios. Continuing outside the window requires an explicit later decision.
+
+Dataset generation, Pilot-256, the limited Sequential duration-estimation path, and N-selection belong to **Milestone 2** (see [MILESTONES.md](MILESTONES.md) and [MILESTONE2_EXECUTION_PLAN.md](MILESTONE2_EXECUTION_PLAN.md)). Concurrent and Batch strategy implementation belongs to **Milestone 3**. Official benchmark execution and analysis remain **Milestone 7**.
 
 ## Execution and measurement
 
@@ -173,7 +190,7 @@ Three different requirements must stay separate:
 
 | Concern | Meaning | Current state |
 |---|---|---|
-| Determinism | The same seed and the same specified generator produce the same dataset | Official dataset generation is not part of the current validation-infrastructure delivery; when a fixed dataset file is used, its SHA-256 is the identity control |
+| Determinism | The same seed and the same specified generator produce the same dataset | PRNG and mapping are approved (PCG-XSH-RR 32); the deterministic generator is implemented (WP1), and Pilot-256 has been generated and verified (WP2). These artifacts establish dataset reproducibility; they are not performance evidence. When a fixed dataset file is used, its SHA-256 is the identity control |
 | Functional correctness | The call returns the expected shape and finite values | Demonstrated in Milestone 1 for batch sizes 1 and 8 on the functional inputs only |
 | Numerical agreement | Outputs from different strategies agree with the **B1** reference within a stated tolerance | Infrastructure implemented; **atol/rtol remain pending calibration** |
 

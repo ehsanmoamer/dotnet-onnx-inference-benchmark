@@ -4,7 +4,7 @@ This page states what is finished and what is only planned. Planned work is not 
 
 The approved initial commit for Milestone 1 is [`b987c05`](https://github.com/ehsanmoamer/dotnet-onnx-inference-benchmark/commit/b987c0599923115fb22307fa0b4e83aea671bd75) (`b987c0599923115fb22307fa0b4e83aea671bd75`), message `Milestone 1: Verify ONNX Runtime ResNet-18`.
 
-Related pages: [overview](RESEARCH_OVERVIEW.md), [protocol](RESEARCH_PROTOCOL.md), [environment](EXPERIMENTAL_ENVIRONMENT.md).
+Related pages: [overview](RESEARCH_OVERVIEW.md), [protocol](RESEARCH_PROTOCOL.md), [Milestone 2 execution plan](MILESTONE2_EXECUTION_PLAN.md), [environment](EXPERIMENTAL_ENVIRONMENT.md).
 
 ## Milestone 1 — session and model verification
 
@@ -25,29 +25,47 @@ These checks used a functional input generator inside the program. They did not 
 
 The following items follow the approved roadmap. None of them is started, and none is complete.
 
-### Milestone 2 — fixed dataset
+### Milestone 2 — dataset infrastructure and N-selection
 
-Specify the pseudorandom algorithm that the protocol requires, generate the deterministic NCHW dataset, and show that the same seed and rules reproduce the same bytes. The 256-sample file used to estimate duration is only a pilot file. The official file is generated again after the final `N` is chosen.
+Status: **in progress.** Expanded scope is researcher-approved. Detailed plan: [MILESTONE2_EXECUTION_PLAN.md](MILESTONE2_EXECUTION_PLAN.md). Dataset format: [DATASET_SPECIFICATION.md](DATASET_SPECIFICATION.md).
 
-### Milestone 3 — Sequential baseline
+WP1 (deterministic generator, mapping, metadata, tests) is implemented.  
+WP2 (Pilot-256 generation and integrity verification) is **complete**; see [PILOT256.md](PILOT256.md).  
+WP3 (Sequential duration estimation) and WP4 (N-selection) are **not** authorized or executed yet.
 
-Implement S1 with the measurement boundary in the [protocol](RESEARCH_PROTOCOL.md). Model loading and dataset loading stay outside the timed region. Argmax stays outside the timed region.
+Approved Milestone 2 scope:
 
-### Milestone 4 — Concurrent execution
+- Deterministic dataset generation using the approved PCG-XSH-RR 32 generator and float32 mapping (see the execution plan and [protocol](RESEARCH_PROTOCOL.md)).
+- Pilot-256 generation, metadata/sidecar records, and SHA-256 identity (binaries outside Git / gitignored).
+- A **limited** Sequential duration-estimation path for `T256`, `T1`, and `T2` (dataset-size selection only).
+- The complete approved N-selection procedure, including the smaller-`N` tie-break when two candidates are equally close to 15 seconds.
 
-Implement C2, C4, and C8 on the shared `InferenceSession`, with private buffers and `Task.Run` / `Task.WaitAll` inside the timed region. C8 is eight request-level workers, not a core-placement claim.
+Milestone 2 does **not** include:
 
-### Milestone 5 — Batch execution
+- The full official S1–B32 timed study runner.
+- Treating `T256` / `T1` / `T2` as official S1 repetitions, performance findings, or paired Speedup inputs.
+- Concurrent or Batch strategy implementation.
+- The official five-repetition campaign.
 
-Implement B1, B8, B16, and B32 on one Batch path, including batch preparation in the timed region.
+### Milestone 3 — Concurrent and Batch strategy implementation
+
+Implement the Concurrent (`C2`, `C4`, `C8`) and Batch (`B1`, `B8`, `B16`, `B32`) strategies on the shared `InferenceSession` alongside the official Sequential (`S1`) baseline path, following the measurement boundaries in [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md):
+
+- **Sequential (`S1`):** official baseline path; model loading, dataset loading, and Argmax stay outside the timed region. Distinct from Milestone 2's limited Sequential duration-estimation path.
+- **Concurrent (`C2`, `C4`, `C8`):** private buffers and `Task.Run` / `Task.WaitAll` inside the timed region. `C8` is eight request-level workers, not a core-placement claim.
+- **Batch (`B1`, `B8`, `B16`, `B32`):** one Batch path with batch preparation inside the timed region. `B1` as Output Correctness Reference infrastructure already exists separately; this milestone covers the timed Batch strategy suite.
+
+Concurrent and Batch strategy implementation belongs to **Milestone 3** (not Milestone 2).
 
 ### Milestone 6 — records
 
 Write raw rows immediately after each scenario, then derive paired Speedup and summaries without editing the raw rows. Randomize scenario order. Refuse an official run when the machine is not on AC power.
 
-### Milestone 7 — pilot and official repetitions
+### Milestone 7 — official benchmark execution and analysis
 
-Apply the sample-count rules, including the stop conditions when `T256` is above 20 seconds or when 1024 samples are still predicted to finish in under 10 seconds. Run five official repetitions only after the tolerance policy below is closed.
+Run five official repetitions only after final `N` is frozen (via the Milestone 2 N-selection procedure) and the numerical tolerance policy below is closed. Produce official timing rows, paired Speedup (with correctness gating), and summaries.
+
+Pilot `T256` measurement and N-selection belong to **Milestone 2**. Milestone 7 is official benchmark execution and analysis only.
 
 ## Supporting work: output correctness infrastructure
 
