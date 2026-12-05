@@ -77,6 +77,7 @@ ParallelInferenceResearch.slnx
 - [Milestone 2 execution plan](docs/MILESTONE2_EXECUTION_PLAN.md)
 - [Dataset specification](docs/DATASET_SPECIFICATION.md)
 - [Pilot-256 record](docs/PILOT256.md) (generated and verified; not a timing result)
+- [WP3 N-selection record](docs/WP3_N_SELECTION.md) (duration estimation only; not an official benchmark)
 - [Experimental environment](docs/EXPERIMENTAL_ENVIRONMENT.md)
 - [Milestones](docs/MILESTONES.md)
 - [References](docs/REFERENCES.md)

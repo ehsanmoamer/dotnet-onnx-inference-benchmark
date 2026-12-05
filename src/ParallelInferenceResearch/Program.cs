@@ -9,8 +9,9 @@ using ParallelInferenceResearch.Validation;
 
 // Milestone 1 verification remains the default mode.
 // Explicit reference create/regenerate and load/repeatability are separate CLI modes.
-// --generate-dataset writes a synthetic dataset (WP1 infrastructure). Pilot-256 research
-// generation, official benchmarks, and tolerance calibration are not executed by default.
+// --generate-dataset writes a synthetic dataset (WP1 infrastructure).
+// --estimate-n runs WP3 Sequential duration estimation / N-selection (not an official benchmark).
+// Official benchmarks and tolerance calibration are not executed by default.
 
 try
 {
@@ -33,8 +34,109 @@ static int Run(string[] args)
         AppMode.LoadReference => RunLoadReference(options),
         AppMode.CheckRepeatability => RunRepeatability(options),
         AppMode.GenerateDataset => RunGenerateDataset(options),
+        AppMode.EstimateN => RunEstimateN(options),
         _ => throw new InvalidOperationException($"Unknown mode {options.Mode}.")
     };
+}
+
+static int RunEstimateN(CliOptions options)
+{
+    Console.WriteLine("WP3 Sequential duration estimation / N-selection");
+    Console.WriteLine("NOT an official S1–B32 benchmark. T256/T1/T2 are duration-estimation only.");
+    Console.WriteLine();
+
+    var modelPath = ResolveModelPath(options.ModelPath);
+    var datasetsDir = options.OutputDirectory ?? Path.Combine(FindRepoRoot(), "results", "datasets");
+    var pilotPath = options.DatasetPath ?? Path.Combine(datasetsDir, "pilot-256.bin");
+    var evidencePath = options.EvidencePath
+                       ?? Path.Combine(FindRepoRoot(), "results", "processed", "wp3-n-selection-evidence.json");
+
+    if (!File.Exists(pilotPath))
+    {
+        throw new FileNotFoundException("Pilot-256 binary not found.", pilotPath);
+    }
+
+    var gitHead = TryReadGitHead(FindRepoRoot());
+    try
+    {
+        var package = DurationEstimationOrchestrator.Run(
+            modelPath,
+            pilotPath,
+            datasetsDir,
+            evidencePath,
+            gitHead);
+
+        Console.WriteLine();
+        Console.WriteLine(package.Disclaimer);
+        return package.FrozenN is null ? 2 : 0;
+    }
+    catch (InvalidOperationException ex) when (ex.Message.StartsWith("WP3 hard-fail:", StringComparison.Ordinal))
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(evidencePath))!);
+        var env = PilotEnvironmentGate.Capture();
+        var failure = new
+        {
+            GeneratedUtc = DateTime.UtcNow.ToString("O"),
+            GitHead = gitHead,
+            Outcome = "Hard-fail before preparation or timing (environment preconditions).",
+            Error = ex.Message,
+            Environment = env,
+            Disclaimer =
+                "No T256/T1/T2 duration was measured. No N was frozen. " +
+                "This is not an official benchmark result."
+        };
+        File.WriteAllText(
+            evidencePath,
+            System.Text.Json.JsonSerializer.Serialize(failure, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+        Console.Error.WriteLine(ex.Message);
+        Console.Error.WriteLine($"Evidence written: {evidencePath}");
+        return 3;
+    }
+}
+
+static string FindRepoRoot()
+{
+    var dir = new DirectoryInfo(AppContext.BaseDirectory);
+    while (dir is not null)
+    {
+        if (File.Exists(Path.Combine(dir.FullName, "ParallelInferenceResearch.slnx")) ||
+            File.Exists(Path.Combine(dir.FullName, "global.json")))
+        {
+            return dir.FullName;
+        }
+
+        dir = dir.Parent;
+    }
+
+    return Directory.GetCurrentDirectory();
+}
+
+static string? TryReadGitHead(string repoRoot)
+{
+    try
+    {
+        var headPath = Path.Combine(repoRoot, ".git", "HEAD");
+        if (!File.Exists(headPath))
+        {
+            return null;
+        }
+
+        var head = File.ReadAllText(headPath).Trim();
+        if (head.StartsWith("ref:", StringComparison.Ordinal))
+        {
+            var refPath = Path.Combine(repoRoot, ".git", head["ref:".Length..].Trim().Replace('/', Path.DirectorySeparatorChar));
+            if (File.Exists(refPath))
+            {
+                return File.ReadAllText(refPath).Trim();
+            }
+        }
+
+        return head;
+    }
+    catch
+    {
+        return null;
+    }
 }
 
 static int RunGenerateDataset(CliOptions options)
@@ -436,7 +538,8 @@ enum AppMode
     RegenerateReference,
     LoadReference,
     CheckRepeatability,
-    GenerateDataset
+    GenerateDataset,
+    EstimateN
 }
 
 sealed class CliOptions
@@ -446,6 +549,7 @@ sealed class CliOptions
     public string? DatasetPath { get; init; }
     public string? ReferenceDirectory { get; init; }
     public string? OutputDirectory { get; init; }
+    public string? EvidencePath { get; init; }
     public int? SampleCount { get; init; }
     public double? Atol { get; init; }
     public double? Rtol { get; init; }
@@ -457,6 +561,7 @@ sealed class CliOptions
         string? dataset = null;
         string? referenceDir = null;
         string? outputDir = null;
+        string? evidencePath = null;
         int? sampleCount = null;
         double? atol = null;
         double? rtol = null;
@@ -481,6 +586,9 @@ sealed class CliOptions
                 case "--generate-dataset":
                     mode = AppMode.GenerateDataset;
                     break;
+                case "--estimate-n":
+                    mode = AppMode.EstimateN;
+                    break;
                 case "--model":
                     model = RequireValue(args, ref i, arg);
                     break;
@@ -492,6 +600,9 @@ sealed class CliOptions
                     break;
                 case "--out-dir":
                     outputDir = RequireValue(args, ref i, arg);
+                    break;
+                case "--evidence":
+                    evidencePath = RequireValue(args, ref i, arg);
                     break;
                 case "--sample-count":
                     sampleCount = int.Parse(RequireValue(args, ref i, arg));
@@ -528,6 +639,7 @@ sealed class CliOptions
             DatasetPath = dataset,
             ReferenceDirectory = referenceDir,
             OutputDirectory = outputDir,
+            EvidencePath = evidencePath,
             SampleCount = sampleCount,
             Atol = atol,
             Rtol = rtol
@@ -554,10 +666,12 @@ sealed class CliOptions
         Console.WriteLine("  --load-reference          Fail-closed reference load");
         Console.WriteLine("  --check-repeatability     Independent B1 vs stored reference");
         Console.WriteLine("  --generate-dataset        Write deterministic float32 NCHW dataset + sidecar");
+        Console.WriteLine("  --estimate-n              WP3 Sequential duration estimation / N-selection (not official benchmark)");
         Console.WriteLine("  --model <path>            ONNX model path");
-        Console.WriteLine("  --dataset <path>          Existing float32 NCHW dataset file (or optional binary name for generate)");
+        Console.WriteLine("  --dataset <path>          Existing float32 NCHW dataset file (or Pilot-256 path for --estimate-n)");
         Console.WriteLine("  --reference-dir <path>    Directory for reference-b1 artifacts");
-        Console.WriteLine("  --out-dir <path>          Output directory for --generate-dataset");
+        Console.WriteLine("  --out-dir <path>          Output directory for --generate-dataset / datasets dir for --estimate-n");
+        Console.WriteLine("  --evidence <path>         Evidence JSON path for --estimate-n");
         Console.WriteLine("  --sample-count <n>        Sample count for --generate-dataset");
         Console.WriteLine("  --atol / --rtol           Optional probe values for repeatability only");
     }

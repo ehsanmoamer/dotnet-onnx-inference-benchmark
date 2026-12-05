@@ -95,7 +95,7 @@ The Milestone 1 functional checks use a different local generator. Those values 
 
 The pilot dataset of 256 samples is only for the first Sequential **duration-estimation** timing, called `T256`. It is not the official dataset unless the final `N` is 256, in which case the official file is still generated from the rules above. `T256`, `T1`, and `T2` are not official S1 benchmark repetitions, not performance findings, and not paired Speedup inputs. **S1** remains the official Performance Speedup baseline for the official campaign.
 
-Pilot duration measurements use AC power and Windows Best Performance, consistent with the official benchmark environment, and record relevant environment details.
+Pilot duration measurements use AC power and Windows Best Performance as **mandatory hard-fail preconditions**, consistent with the official benchmark environment, and record relevant environment details. Before each of `T256`, `T1`, and `T2`: perform exactly **60 seconds** of untimed Sequential preparation on the same dataset `N`, then exactly **one full Sequential warm-up pass** over all `N` samples (both outside the timed interval).
 
 Allowed values of `N` are the multiples of 32 from 256 through 1024. The target window for one Sequential duration-estimation execution is 10 to 20 seconds. The aim point inside that window is 15 seconds. Define `predicted(N) = T256 * (N / 256)`.
 

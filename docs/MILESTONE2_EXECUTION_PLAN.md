@@ -272,13 +272,28 @@ Reuse existing components; do not redesign.
 
 #### Timing boundary for duration-only measurements
 
-**Before timing:** model/session load; dataset load; preparation/warm-up; **allocate destination output buffer**.
+**Before timing (outside Stopwatch):**
 
-**Inside timed `Execute`:** tensor wrap as needed; `Run`; write/copy outputs into the destination buffer (including minimal CopyGuard checks if that helper performs the copy); dispose per-call runtime values.
+- Model/session loading and interface verification
+- Dataset loading and identity verification
+- Destination output buffer allocation
+- **Fixed Sequential preparation:** exactly **60 seconds** of untimed Sequential execution on the same dataset `N` and Sequential configuration as the measurement being prepared (matches the official campaign preparation duration). Record completion and wall-clock duration.
+- **Per-call warm-up:** after preparation and immediately before timed `Execute`, exactly **one full Sequential pass** over all `N` samples (one independent `Run` per sample, same path as timed measurement). Discard warm-up outputs. Record sample count and completion.
 
-**Outside timing:** model/dataset load; preparation/warm-up; Argmax; numerical comparison / correctness reporting; CSV / summaries.
+**Inside timed `Execute`:** tensor wrapping as needed; `InferenceSession.Run`; writing/copying outputs into the destination buffer (including minimal `OutputCopyGuard` checks if that helper performs the copy); disposal of per-call runtime values.
+
+**Outside timing (after Execute):** Argmax; numerical comparison / correctness reporting; CSV / summaries.
 
 Outputs may be discarded after each duration-only measurement.
+
+#### Pilot environment preconditions (hard-fail)
+
+Before any preparation or measurement for `T256` / `T1` / `T2`:
+
+- AC power must be connected.
+- Windows power mode must be **Best Performance** (or an accepted equivalent High / Ultimate Performance active scheme or Best Performance overlay; see implementation gate).
+
+If either condition fails: **hard-fail** before preparation or timing. Do not continue with a warning. Report which condition failed.
 
 ---
 

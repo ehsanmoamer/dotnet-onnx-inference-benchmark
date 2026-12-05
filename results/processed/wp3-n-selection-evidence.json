@@ -1,0 +1,58 @@
+{
+  "GeneratedUtc": "2026-12-05T13:18:16.3312867Z",
+  "GitHead": "a5c9c39100afe8d049e29a738192eb3e0f52d007",
+  "ModelPath": "D:\\Parallel Algorithms\\models\\resnet18-v1-7.onnx",
+  "ModelSha256": "4e8f8653e7a2222b3904cc3fe8e304cd8b339ce1d05fd24688162f86fb6df52c",
+  "OnnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+  "SessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+  "Environment": {
+    "AcPowerOnline": true,
+    "AcStatusText": "Online (AC)",
+    "ActiveSchemeGuid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "ActiveSchemeName": "Balanced",
+    "RegistryActiveOverlayAc": null,
+    "EffectiveOverlayGuid": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "EffectiveOverlayReturnCode": 0,
+    "EffectiveOverlayApiSucceeded": true,
+    "BestPerformanceSatisfied": true,
+    "BestPerformanceReason": "PowerGetEffectiveOverlayScheme returned Best performance overlay GUID.",
+    "MachineName": "TARH-MOAMER-LPT",
+    "OsDescription": "Microsoft Windows 10.0.22631",
+    "ProcessorCount": "16",
+    "DotnetRuntime": "10.0.9"
+  },
+  "Measurements": [
+    {
+      "Label": "T256",
+      "SampleCount": 256,
+      "DatasetPath": "D:\\Parallel Algorithms\\results\\datasets\\pilot-256.bin",
+      "DatasetSha256": "b88464a067483b691b1331038ba751a31c64b84672501d8387540e5ba0d592ba",
+      "DatasetByteLength": 154140672,
+      "PreparationSeconds": 60.0263614,
+      "PreparationSamplesProcessed": 1850,
+      "WarmupSampleCount": 256,
+      "WarmupSeconds": 8.5203857,
+      "TimedSeconds": 7.9531199,
+      "Notes": "Duration-estimation only. Not an official S1 repetition. Outputs discarded."
+    },
+    {
+      "Label": "T1",
+      "SampleCount": 480,
+      "DatasetPath": "D:\\Parallel Algorithms\\results\\datasets\\dataset-n480-seed20261127-pcg32.bin",
+      "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+      "DatasetByteLength": 289013760,
+      "PreparationSeconds": 60.0073943,
+      "PreparationSamplesProcessed": 1980,
+      "WarmupSampleCount": 480,
+      "WarmupSeconds": 14.5786391,
+      "TimedSeconds": 14.5556641,
+      "Notes": "Duration-estimation only. Not an official S1 repetition. Outputs discarded."
+    }
+  ],
+  "NSelectionLog": "T256=7.9531199 s on N=256 sha=b88464a067483b691b1331038ba751a31c64b84672501d8387540e5ba0d592ba\r\nSelected N1=480 with predicted=14.9120998125 s.\r\n  candidate N=352 predicted=10.9355398625 dist=4.064460137499999\r\n  candidate N=384 predicted=11.92967985 dist=3.0703201500000006\r\n  candidate N=416 predicted=12.9238198375 dist=2.0761801625\r\n  candidate N=448 predicted=13.917959825 dist=1.0820401749999995\r\n  candidate N=480 predicted=14.9120998125 dist=0.08790018750000073\r\n  candidate N=512 predicted=15.9062398 dist=0.9062397999999998\r\n  candidate N=544 predicted=16.9003797875 dist=1.9003797875000004\r\n  candidate N=576 predicted=17.894519775 dist=2.894519774999999\r\n  candidate N=608 predicted=18.8886597625 dist=3.8886597625000014\r\n  candidate N=640 predicted=19.88279975 dist=4.88279975\r\nT1=14.5556641 s on N=480 sha=a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35\r\nFreeze N1=480: T1 within [10, 20] s.\r\n",
+  "FrozenN": 480,
+  "FrozenDatasetPath": "D:\\Parallel Algorithms\\results\\datasets\\dataset-n480-seed20261127-pcg32.bin",
+  "FrozenDatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+  "Outcome": "Frozen N=480 (N1). T1=14.5556641 s within [10, 20]. No N2 required.",
+  "Disclaimer": "T256/T1/T2 are duration-estimation measurements for dataset-size selection only. They are not official S1 repetitions, not performance findings, and must not enter paired Speedup aggregation. No Concurrent/Batch strategies, B1 reference, tolerance calibration, or official campaign was executed."
+}

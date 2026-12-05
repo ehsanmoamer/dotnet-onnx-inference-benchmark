@@ -31,7 +31,7 @@ Status: **in progress.** Expanded scope is researcher-approved. Detailed plan: [
 
 WP1 (deterministic generator, mapping, metadata, tests) is implemented.  
 WP2 (Pilot-256 generation and integrity verification) is **complete**; see [PILOT256.md](PILOT256.md).  
-WP3 (Sequential duration estimation) and WP4 (N-selection) are **not** authorized or executed yet.
+WP3 (Sequential duration estimation / N-selection) **completed**: final sample count frozen at **N = 480** (duration-estimation only). See [WP3_N_SELECTION.md](WP3_N_SELECTION.md).
 
 Approved Milestone 2 scope:
 

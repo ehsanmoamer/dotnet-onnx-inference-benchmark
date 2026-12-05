@@ -1,0 +1,21 @@
+{
+  "SchemaVersion": "1.0",
+  "GeneratedUtc": "2026-12-05T13:16:46.3438644Z",
+  "SampleCount": 480,
+  "Channels": 3,
+  "Height": 224,
+  "Width": 224,
+  "ElementsPerSample": 150528,
+  "DataSeed": 20261127,
+  "InitSequence": 54,
+  "PrngAlgorithm": "PCG-XSH-RR-32",
+  "PrngMultiplier": "6364136223846793005",
+  "IncrementFormula": "(InitSequence \u003C\u003C 1) | 1",
+  "FloatMapping": "uint-r-shift-8-mantissa-times-1over16777216-times-4-minus-2",
+  "ByteOrder": "little-endian",
+  "BinaryFormat": "raw-sample-major-nchw-ieee754-float32",
+  "BinaryFile": "dataset-n480-seed20261127-pcg32.bin",
+  "ExpectedByteLength": 289013760,
+  "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+  "GeneratorCommit": null
+}
