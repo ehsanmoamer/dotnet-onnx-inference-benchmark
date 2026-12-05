@@ -58,7 +58,7 @@ B8, B16, and B32 ask whether a larger Batch changes total time. B1 uses the Batc
 
 Every scenario processes the same final sample count `N` and the same samples. `N` is a multiple of 32, so every worker count and every batch size divides the workload with no remainder.
 
-These scenarios are approved and not implemented.
+These scenarios are approved. Strategy executors for all eight IDs are implemented in Milestone 3 (implementation validation only). Official five-repetition benchmarking remains Milestone 7 and is not authorized by implementation alone.
 
 ## Dataset
 

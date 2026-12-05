@@ -10,11 +10,7 @@ public class OutputCopyGuardTests
     [Fact]
     public void CopyGuard_accepts_matching_tensor_and_rejects_bounds_overflow()
     {
-        var modelPath = FindModel();
-        if (modelPath is null)
-        {
-            return; // Environment without the local ONNX file still runs other tests.
-        }
+        var modelPath = TestModelFixture.RequireModel();
 
         using var options = ModelContract.CreateApprovedSessionOptions();
         using var session = new InferenceSession(modelPath, options);
@@ -52,11 +48,7 @@ public class OutputCopyGuardTests
     [Fact]
     public void CopyGuard_rejects_wrong_output_name()
     {
-        var modelPath = FindModel();
-        if (modelPath is null)
-        {
-            return;
-        }
+        var modelPath = TestModelFixture.RequireModel();
 
         using var options = ModelContract.CreateApprovedSessionOptions();
         using var session = new InferenceSession(modelPath, options);
@@ -77,19 +69,5 @@ public class OutputCopyGuardTests
                 contract.OutputWidth,
                 destination,
                 0));
-    }
-
-    private static string? FindModel()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            var candidate = Path.Combine(directory.FullName, "models", "resnet18-v1-7.onnx");
-            if (File.Exists(candidate))
-            {
-                return candidate;
-            }
-        }
-
-        return null;
     }
 }

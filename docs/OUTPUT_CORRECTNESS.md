@@ -19,6 +19,7 @@ This document describes the implemented supporting validity infrastructure. It d
 |---|---|
 | `Validation/OutputCopyGuard.cs` | O(1) name/type/shape/count/bounds checks + contiguous copy inside `Execute` |
 | `Validation/OutputReferenceStore.cs` | Content-addressed `reference-b1-<sha256>.bin`, `reference-b1.meta.json`, persistent `reference-b1.lock` |
+| `Inference/BatchStrategyExecutor.cs` | Authoritative B1 (batch size 1) path; `BatchSizeOneExecutor` is an untimed facade over it for explicit reference/repeatability CLI |
 | `Measurement/ValidationBufferPool.cs` | Option C pool: budget check, allocate, NaN pre-touch outside timing |
 | `Validation/OutputComparer.cs` | Deferred structural + numerical + diagnostic checks |
 | `Measurement/DeferredValidationRunner.cs` | Post-study validation over retained buffers |
@@ -85,7 +86,7 @@ Do not fit thresholds to official benchmark results. Do not multiply observed er
 
 ## What is not implemented yet
 
-- Full Sequential / Concurrent / Batch benchmark strategies and timed study runner loop.
-- Official dataset generation.
+- Full five-repetition timed study runner loop (hybrid orchestration). Strategy executors themselves are implemented in Milestone 3; see [MILESTONE3_CONCURRENT_BATCH.md](MILESTONE3_CONCURRENT_BATCH.md).
 - Execution of calibration or official benchmarks.
 - Frozen production `atol`/`rtol` values.
+- On-disk B1 reference for the frozen N = 480 dataset (generate explicitly when authorized).

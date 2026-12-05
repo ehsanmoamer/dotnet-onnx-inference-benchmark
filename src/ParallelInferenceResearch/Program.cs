@@ -234,7 +234,8 @@ static int RunCreateReference(CliOptions options, bool allowReplace)
     Console.WriteLine($"Creating B1 reference from dataset SHA-256={dataset.Sha256}, N={dataset.SampleCount}");
     Console.WriteLine("This is an explicit untimed operation. It is not an official benchmark.");
 
-    var logits = BatchSizeOneExecutor.ExecuteToNewArray(session, contract, dataset);
+    // B1 reference uses BatchStrategyExecutor (batch size 1) via BatchSizeOneExecutor facade.
+    var logits = BatchSizeOneExecutor.ExecuteToNewArray(session, sessionOptions, contract, dataset);
     var expectations = BuildExpectations(contract, dataset);
     using var store = OutputReferenceStore.CreateOrRegenerate(
         options.ReferenceDirectory!,
@@ -283,7 +284,7 @@ static int RunRepeatability(CliOptions options)
     using var store = OutputReferenceStore.LoadVerified(options.ReferenceDirectory!, expectations);
 
     // Independent untimed B1 into a throwaway buffer — never compare the store to itself.
-    var candidate = BatchSizeOneExecutor.ExecuteToNewArray(session, contract, dataset);
+    var candidate = BatchSizeOneExecutor.ExecuteToNewArray(session, sessionOptions, contract, dataset);
     var policy = TolerancePolicy.Pending;
     if (options.Atol is not null && options.Rtol is not null)
     {

@@ -23,11 +23,11 @@ These checks used a functional input generator inside the program. They did not 
 
 ## Later milestones
 
-The following items follow the approved roadmap. None of them is started, and none is complete.
+The following items follow the approved roadmap. Status is stated per milestone.
 
 ### Milestone 2 — dataset infrastructure and N-selection
 
-Status: **in progress.** Expanded scope is researcher-approved. Detailed plan: [MILESTONE2_EXECUTION_PLAN.md](MILESTONE2_EXECUTION_PLAN.md). Dataset format: [DATASET_SPECIFICATION.md](DATASET_SPECIFICATION.md).
+Status: **completed** (dataset infrastructure and N-selection). Expanded scope was researcher-approved. Detailed plan: [MILESTONE2_EXECUTION_PLAN.md](MILESTONE2_EXECUTION_PLAN.md). Dataset format: [DATASET_SPECIFICATION.md](DATASET_SPECIFICATION.md).
 
 WP1 (deterministic generator, mapping, metadata, tests) is implemented.  
 WP2 (Pilot-256 generation and integrity verification) is **complete**; see [PILOT256.md](PILOT256.md).  
@@ -49,13 +49,15 @@ Milestone 2 does **not** include:
 
 ### Milestone 3 — Concurrent and Batch strategy implementation
 
-Implement the Concurrent (`C2`, `C4`, `C8`) and Batch (`B1`, `B8`, `B16`, `B32`) strategies on the shared `InferenceSession` alongside the official Sequential (`S1`) baseline path, following the measurement boundaries in [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md):
+Status: **completed** (implementation validation). Record: [MILESTONE3_CONCURRENT_BATCH.md](MILESTONE3_CONCURRENT_BATCH.md).
 
-- **Sequential (`S1`):** official baseline path; model loading, dataset loading, and Argmax stay outside the timed region. Distinct from Milestone 2's limited Sequential duration-estimation path.
-- **Concurrent (`C2`, `C4`, `C8`):** private buffers and `Task.Run` / `Task.WaitAll` inside the timed region. `C8` is eight request-level workers, not a core-placement claim.
-- **Batch (`B1`, `B8`, `B16`, `B32`):** one Batch path with batch preparation inside the timed region. `B1` as Output Correctness Reference infrastructure already exists separately; this milestone covers the timed Batch strategy suite.
+Implemented the Concurrent (`C2`, `C4`, `C8`) and Batch (`B1`, `B8`, `B16`, `B32`) strategies on the shared `InferenceSession` alongside the official Sequential (`S1`) baseline path, following the measurement boundaries in [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md):
 
-Concurrent and Batch strategy implementation belongs to **Milestone 3** (not Milestone 2).
+- **Sequential (`S1`):** official baseline path (`SequentialOfficialExecutor`); model loading, dataset loading, and Argmax stay outside the timed region. Distinct from Milestone 2's limited Sequential duration-estimation path.
+- **Concurrent (`C2`, `C4`, `C8`):** private per-call tensors and `Task.Run` / `Task.WaitAll` inside the timed region (`ConcurrentExecutor`). `C8` is eight request-level workers, not a core-placement claim.
+- **Batch (`B1`, `B8`, `B16`, `B32`):** one Batch path with batch preparation inside the timed region (`BatchStrategyExecutor`). B1 reference/repeatability CLI uses the same executor via `BatchSizeOneExecutor` facade (batch size 1).
+
+Milestone 3 does **not** include official five-repetition benchmarking, Speedup publication, tolerance calibration, or B1 reference generation.
 
 ### Milestone 6 — records
 

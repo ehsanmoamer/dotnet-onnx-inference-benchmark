@@ -78,6 +78,7 @@ ParallelInferenceResearch.slnx
 - [Dataset specification](docs/DATASET_SPECIFICATION.md)
 - [Pilot-256 record](docs/PILOT256.md) (generated and verified; not a timing result)
 - [WP3 N-selection record](docs/WP3_N_SELECTION.md) (duration estimation only; not an official benchmark)
+- [Milestone 3 Concurrent/Batch implementation](docs/MILESTONE3_CONCURRENT_BATCH.md) (strategy executors; not an official benchmark)
 - [Experimental environment](docs/EXPERIMENTAL_ENVIRONMENT.md)
 - [Milestones](docs/MILESTONES.md)
 - [References](docs/REFERENCES.md)
@@ -150,9 +151,10 @@ The inputs for those two checks are a local functional generator. They are not t
 ## What this repository does not yet contain
 
 - No official benchmark and no performance findings.
-- No complete Sequential / Concurrent / Batch timed study runner (strategy suite still pending later milestones).
-- No official dataset generation in this delivery.
+- No complete five-repetition timed study runner (M7). Strategy executors for S1/C2/C4/C8/B1/B8/B16/B32 are implemented (M3); see [docs/MILESTONE3_CONCURRENT_BATCH.md](docs/MILESTONE3_CONCURRENT_BATCH.md).
 - No frozen numerical `atol`/`rtol` values (calibration pending).
 - No presentation slides.
+
+Frozen sample count from Milestone 2 duration estimation is **N = 480** (not a performance finding).
 
 Supporting output-correctness infrastructure is present; see [docs/OUTPUT_CORRECTNESS.md](docs/OUTPUT_CORRECTNESS.md). The planned order of work is in [docs/MILESTONES.md](docs/MILESTONES.md).
