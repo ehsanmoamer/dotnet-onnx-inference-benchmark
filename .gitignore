@@ -25,6 +25,11 @@ Desktop.ini
 # ONNX model binaries are downloaded separately. See README.md.
 models/*.onnx
 
+# Dataset binaries stay outside Git (Milestone 2 approved storage policy).
+# Keep sidecars / SHA-256 metadata versioned as appropriate.
+results/datasets/**/*.bin
+results/datasets/**/*.bin.tmp
+
 # Local notes that are not part of the published repository.
 Docs/*.docx
 docs/*.docx

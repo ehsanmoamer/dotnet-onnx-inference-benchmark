@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.ML.OnnxRuntime.Tensors;
+using ParallelInferenceResearch.Dataset;
 using ParallelInferenceResearch.Inference;
 using ParallelInferenceResearch.Measurement;
 using ParallelInferenceResearch.Model;
@@ -8,7 +9,8 @@ using ParallelInferenceResearch.Validation;
 
 // Milestone 1 verification remains the default mode.
 // Explicit reference create/regenerate and load/repeatability are separate CLI modes.
-// Official benchmarks, dataset generation, and tolerance calibration are not executed here.
+// --generate-dataset writes a synthetic dataset (WP1 infrastructure). Pilot-256 research
+// generation, official benchmarks, and tolerance calibration are not executed by default.
 
 try
 {
@@ -30,8 +32,35 @@ static int Run(string[] args)
         AppMode.RegenerateReference => RunCreateReference(options, allowReplace: true),
         AppMode.LoadReference => RunLoadReference(options),
         AppMode.CheckRepeatability => RunRepeatability(options),
+        AppMode.GenerateDataset => RunGenerateDataset(options),
         _ => throw new InvalidOperationException($"Unknown mode {options.Mode}.")
     };
+}
+
+static int RunGenerateDataset(CliOptions options)
+{
+    Require(options.OutputDirectory, "--out-dir");
+    if (options.SampleCount is null or <= 0)
+    {
+        throw new ArgumentException("--sample-count must be a positive integer.");
+    }
+
+    var sampleCount = options.SampleCount.Value;
+    Console.WriteLine("Deterministic dataset generation (WP1 infrastructure)");
+    Console.WriteLine("This does not by itself constitute Pilot-256 research execution or an official dataset freeze.");
+    Console.WriteLine($"PRNG: {Pcg32XshRr.AlgorithmId}; InitState={Pcg32XshRr.ApprovedInitState}; InitSequence={Pcg32XshRr.ApprovedInitSequence}");
+    Console.WriteLine($"sampleCount={sampleCount}; elementsPerSample={DeterministicNchwDatasetGenerator.ElementsPerSample}");
+
+    var result = DeterministicNchwDatasetGenerator.WriteAtomic(
+        options.OutputDirectory!,
+        sampleCount,
+        binaryFileName: options.DatasetPath is null ? null : Path.GetFileName(options.DatasetPath));
+
+    Console.WriteLine($"binary={result.BinaryPath}");
+    Console.WriteLine($"sidecar={result.SidecarPath}");
+    Console.WriteLine($"datasetSha256={result.Metadata.DatasetSha256}");
+    Console.WriteLine($"expectedByteLength={result.Metadata.ExpectedByteLength}");
+    return 0;
 }
 
 static int RunMilestone1(CliOptions options)
@@ -406,7 +435,8 @@ enum AppMode
     CreateReference,
     RegenerateReference,
     LoadReference,
-    CheckRepeatability
+    CheckRepeatability,
+    GenerateDataset
 }
 
 sealed class CliOptions
@@ -415,6 +445,8 @@ sealed class CliOptions
     public string? ModelPath { get; init; }
     public string? DatasetPath { get; init; }
     public string? ReferenceDirectory { get; init; }
+    public string? OutputDirectory { get; init; }
+    public int? SampleCount { get; init; }
     public double? Atol { get; init; }
     public double? Rtol { get; init; }
 
@@ -424,6 +456,8 @@ sealed class CliOptions
         string? model = null;
         string? dataset = null;
         string? referenceDir = null;
+        string? outputDir = null;
+        int? sampleCount = null;
         double? atol = null;
         double? rtol = null;
 
@@ -444,6 +478,9 @@ sealed class CliOptions
                 case "--check-repeatability":
                     mode = AppMode.CheckRepeatability;
                     break;
+                case "--generate-dataset":
+                    mode = AppMode.GenerateDataset;
+                    break;
                 case "--model":
                     model = RequireValue(args, ref i, arg);
                     break;
@@ -452,6 +489,12 @@ sealed class CliOptions
                     break;
                 case "--reference-dir":
                     referenceDir = RequireValue(args, ref i, arg);
+                    break;
+                case "--out-dir":
+                    outputDir = RequireValue(args, ref i, arg);
+                    break;
+                case "--sample-count":
+                    sampleCount = int.Parse(RequireValue(args, ref i, arg));
                     break;
                 case "--atol":
                     atol = double.Parse(RequireValue(args, ref i, arg));
@@ -484,6 +527,8 @@ sealed class CliOptions
             ModelPath = model,
             DatasetPath = dataset,
             ReferenceDirectory = referenceDir,
+            OutputDirectory = outputDir,
+            SampleCount = sampleCount,
             Atol = atol,
             Rtol = rtol
         };
@@ -508,9 +553,12 @@ sealed class CliOptions
         Console.WriteLine("  --regenerate-reference    Explicit B1 reference replacement");
         Console.WriteLine("  --load-reference          Fail-closed reference load");
         Console.WriteLine("  --check-repeatability     Independent B1 vs stored reference");
+        Console.WriteLine("  --generate-dataset        Write deterministic float32 NCHW dataset + sidecar");
         Console.WriteLine("  --model <path>            ONNX model path");
-        Console.WriteLine("  --dataset <path>          Existing float32 NCHW dataset file");
+        Console.WriteLine("  --dataset <path>          Existing float32 NCHW dataset file (or optional binary name for generate)");
         Console.WriteLine("  --reference-dir <path>    Directory for reference-b1 artifacts");
+        Console.WriteLine("  --out-dir <path>          Output directory for --generate-dataset");
+        Console.WriteLine("  --sample-count <n>        Sample count for --generate-dataset");
         Console.WriteLine("  --atol / --rtol           Optional probe values for repeatability only");
     }
 }
