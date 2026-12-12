@@ -1,0 +1,55 @@
+{
+  "GeneratedUtc": "2026-12-05T13:59:15.2200643Z",
+  "RunId": "m7-20261205135914-d73c06f4153843",
+  "Gates": {
+    "G1": {
+      "GateId": "G1",
+      "Passed": true,
+      "Detail": "ApprovedInferenceSession factory created wrapper."
+    },
+    "G2": {
+      "GateId": "G2",
+      "Passed": true,
+      "Detail": "Frozen dataset identity verified SHA=a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35."
+    },
+    "G3": {
+      "GateId": "G3",
+      "Passed": true,
+      "Detail": "AC power and Best Performance hard preconditions satisfied."
+    },
+    "G4": {
+      "GateId": "G4",
+      "Passed": false,
+      "Detail": "Frozen tolerance policy file is absent. G4 is not complete."
+    },
+    "G5": {
+      "GateId": "G5",
+      "Passed": false,
+      "Detail": "B1 reference store is absent. Run an explicit create-reference operation; normal execution never creates a reference automatically."
+    },
+    "G6": {
+      "GateId": "G6",
+      "Passed": false,
+      "Detail": "G6 confirmation evidence not present in this dry-run/preflight. All eight scenarios must pass confirmation under frozen policy before G8."
+    },
+    "G7": {
+      "GateId": "G7",
+      "Passed": true,
+      "Detail": "Dry-run structural verification completed without official timing."
+    },
+    "G8": {
+      "GateId": "G8",
+      "Passed": false,
+      "Detail": "Official campaign is not authorized."
+    }
+  },
+  "OfficialCampaignAuthorized": false,
+  "ReadyForOfficialCampaign": false,
+  "Blockers": [
+    "G4: Frozen tolerance policy file is absent. G4 is not complete.",
+    "G5: B1 reference store is absent. Run an explicit create-reference operation; normal execution never creates a reference automatically.",
+    "G6: G6 confirmation evidence not present in this dry-run/preflight. All eight scenarios must pass confirmation under frozen policy before G8.",
+    "G8: Official campaign is not authorized."
+  ],
+  "Disclaimer": "This readiness report does not authorize the official 5\u00D78 campaign. G4/G5/G6/G8 remain incomplete until empirical artifacts and researcher approval exist. No official performance claims are made."
+}

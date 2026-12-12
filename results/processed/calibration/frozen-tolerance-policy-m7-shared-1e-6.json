@@ -1,0 +1,16 @@
+{
+  "status": "frozen",
+  "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+  "atol": 1E-06,
+  "rtol": 1E-06,
+  "frozen": true,
+  "formulaText": "|x - r| \u003C= atol \u002B rtol * |r|",
+  "formulaVersionId": "protocol-raw-score-v1",
+  "datasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+  "b1ReferenceSha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+  "calibrationProcedureId": "m7-rd1-sample-partition-v1",
+  "approvalEvidence": "Researcher approved atol=1E-06 rtol=1E-06 policyId=m7-shared-atol1e-6-rtol1e-6-v1. Evidence file: D:\\Parallel Algorithms\\results\\processed\\calibration\\g4-approval-evidence-m7-shared-1e-6.json sha256=c4bf68adae9a97c5043c4cc766e9858efe61aa9d9bc10edab0b44e21e992e696. Calibration: D:\\Parallel Algorithms\\results\\processed\\calibration\\calibration-evidence-m7-cal-20261212071853Z.json sha256=075fb8fcd17b43b1244b6debbfce4f3ba38e0436e9b18bbe37142ae317c2852f. Researcher explicitly approved atol=1.0e-6 and rtol=1.0e-6 as one common shared policy for all eight scenarios. Selection rationale: calibration partition 0-95 showed MaxAbsDiff=0 for all scenarios on frozen N=480 vs B1; policy is the tightest symmetric illustrative grid pair (1e-6, 1e-6) that passes with zero failing elements \u2014 not atol=rtol=0 (bitwise-as-policy avoided per RD-2). Formula unchanged. Confirmation partition 96-479 is independent (G6 not part of G4 freeze).",
+  "approvedBy": "researcher",
+  "approvedUtc": "2026-12-12T07:49:05.8251865Z",
+  "schema": "1.0"
+}

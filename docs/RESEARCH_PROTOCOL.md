@@ -2,7 +2,7 @@
 
 This page records the approved protocol for the benchmark that has not yet been run. Milestone 1 implemented only model loading, interface validation, and two functional inference checks. It did not implement this protocol.
 
-Where a rule is still undecided, this page says so. In particular, the numerical tolerance used to accept or reject cross-strategy outputs is an open research-protocol decision.
+Research decisions RD-1 through RD-9 for Milestone 7 calibration, gating, Raw persistence, and B1 lifecycle are **closed** as recorded below and in [M7_RD_CLOSURE.md](M7_RD_CLOSURE.md). Exact numeric `atol`/`rtol` values remain **unset** until calibration observations are executed under separate authorization, a frozen policy file with explicit approval evidence is written, and G4 is verified.
 
 Related pages: [overview](RESEARCH_OVERVIEW.md), [environment](EXPERIMENTAL_ENVIRONMENT.md), [milestones](MILESTONES.md), [references](REFERENCES.md).
 
@@ -198,6 +198,22 @@ Three different requirements must stay separate:
 
 Implementation details (reference store, locks, Option C buffer pool, `OutputCopyGuard` versus deferred validation, failure-handling primitives versus deferred hybrid study-loop orchestration, paired Speedup gating, and CLI commands) are documented in [OUTPUT_CORRECTNESS.md](OUTPUT_CORRECTNESS.md).
 
-**Numerical tolerance values are still an open research-protocol decision.** They must be calibrated and frozen before official benchmarking, using the same hardware, .NET, and ONNX Runtime as official runs. Do not multiply observed scenario errors to invent thresholds. Bitwise equality and Top-1 agreement remain diagnostics only.
+### Closed Milestone 7 tolerance / gating decisions (RD-1 … RD-9)
 
-No official benchmark may be reported until the tolerance policy is resolved. A table of elapsed times without an accepted rule for output agreement would not meet the protocol.
+| ID | Decision (summary) |
+|---|---|
+| **RD-1** | Calibrate on frozen N=480 only vs authoritative B1; sample split calibration 0–95 / confirmation 96–479; all eight scenarios; outside timed Execute; never use WP3 or official timings |
+| **RD-2** | One common `(atol, rtol)`; formula `|x - r| <= atol + rtol * \|r\|`; transparent candidate reports; no silent freeze; confirmation is independent acceptance (no auto-enlarge); G4 needs durable approved numeric policy |
+| **RD-3** | Formula only — no near-zero / denormal special cases; rel-diff stats may be undefined where division is undefined |
+| **RD-4** | B1 create/verify before calibration observations; runner load/verify only |
+| **RD-5** | G6 is a hard pre-campaign gate: all eight scenarios must pass confirmation under frozen policy |
+| **RD-6** | No resume/retry; new `runId` + full 5×8 on restart; preserve persisted Raw records |
+| **RD-7** | AC + Best Performance hard; record diagnostics; no invented thermal thresholds or quantitative thermal claims |
+| **RD-8** | After G4 freeze or campaign start, B1 immutable for that study; change requires new study identity + recalibrate/reconfirm/refreeze |
+| **RD-9** | Protocol is normative; plan tracks gates; frozen policy carries `policyId`, values, formula/version, dataset/B1 SHAs, procedure id, approval evidence |
+
+**Numeric `atol`/`rtol` are not frozen yet.** Calibration observations, B1 N=480 artifact generation, confirmation execution, and the official 5×8 campaign each require separate explicit authorization. Bitwise equality and Top-1 agreement remain diagnostics only.
+
+No official benchmark may be reported until a frozen policy with approval evidence exists and G4–G8 pass. A table of elapsed times without an accepted rule for output agreement would not meet the protocol.
+
+Raw timing records require a usable elapsed value, are immutable, and are separate from deferred validation records. Repetition manifests (seed `20261127 + repetition`, shuffle/PRNG identity, ordered scenario IDs) must be persisted before the first timed scenario of that repetition.

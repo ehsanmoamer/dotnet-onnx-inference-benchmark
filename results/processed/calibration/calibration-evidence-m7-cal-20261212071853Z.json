@@ -1,0 +1,467 @@
+{
+  "schemaVersion": "1.0",
+  "status": "observation-evidence",
+  "procedureId": "m7-rd1-sample-partition-v1",
+  "generatedUtc": "2026-12-12T07:20:18.6778035Z",
+  "datasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+  "referenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+  "notes": "G4 preparation observations only. Partition calibration samples 0-95 (96 samples). All eight scenarios vs B1 reference. Untimed execution (not official benchmark). candidatePolicies are illustrative reporting grid only; NOT frozen atol/rtol; NOT researcher approval.",
+  "reports": [
+    {
+      "ProcedureId": "m7-rd1-sample-partition-v1",
+      "PartitionId": "calibration-0-95",
+      "StartSampleInclusive": 0,
+      "SampleCount": 96,
+      "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+      "ReferenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+      "ScenarioId": "S1",
+      "SessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+      "OnnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+      "DotnetRuntimeVersion": "10.0.9",
+      "MaxAbsDiff": 0,
+      "MaxRelDiffDefined": 0,
+      "RelDiffUndefinedCount": 0,
+      "AbsP50": 0,
+      "AbsP90": 0,
+      "AbsP99": 0,
+      "AbsP100": 0,
+      "CandidateEvaluations": [
+        {
+          "CandidateId": "illustrative-reporting-1e-3-0",
+          "Atol": 0.001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-4-0",
+          "Atol": 0.0001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-5-1e-5",
+          "Atol": 1E-05,
+          "Rtol": 1E-05,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-6-1e-6",
+          "Atol": 1E-06,
+          "Rtol": 1E-06,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        }
+      ]
+    },
+    {
+      "ProcedureId": "m7-rd1-sample-partition-v1",
+      "PartitionId": "calibration-0-95",
+      "StartSampleInclusive": 0,
+      "SampleCount": 96,
+      "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+      "ReferenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+      "ScenarioId": "C2",
+      "SessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+      "OnnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+      "DotnetRuntimeVersion": "10.0.9",
+      "MaxAbsDiff": 0,
+      "MaxRelDiffDefined": 0,
+      "RelDiffUndefinedCount": 0,
+      "AbsP50": 0,
+      "AbsP90": 0,
+      "AbsP99": 0,
+      "AbsP100": 0,
+      "CandidateEvaluations": [
+        {
+          "CandidateId": "illustrative-reporting-1e-3-0",
+          "Atol": 0.001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-4-0",
+          "Atol": 0.0001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-5-1e-5",
+          "Atol": 1E-05,
+          "Rtol": 1E-05,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-6-1e-6",
+          "Atol": 1E-06,
+          "Rtol": 1E-06,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        }
+      ]
+    },
+    {
+      "ProcedureId": "m7-rd1-sample-partition-v1",
+      "PartitionId": "calibration-0-95",
+      "StartSampleInclusive": 0,
+      "SampleCount": 96,
+      "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+      "ReferenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+      "ScenarioId": "C4",
+      "SessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+      "OnnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+      "DotnetRuntimeVersion": "10.0.9",
+      "MaxAbsDiff": 0,
+      "MaxRelDiffDefined": 0,
+      "RelDiffUndefinedCount": 0,
+      "AbsP50": 0,
+      "AbsP90": 0,
+      "AbsP99": 0,
+      "AbsP100": 0,
+      "CandidateEvaluations": [
+        {
+          "CandidateId": "illustrative-reporting-1e-3-0",
+          "Atol": 0.001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-4-0",
+          "Atol": 0.0001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-5-1e-5",
+          "Atol": 1E-05,
+          "Rtol": 1E-05,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-6-1e-6",
+          "Atol": 1E-06,
+          "Rtol": 1E-06,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        }
+      ]
+    },
+    {
+      "ProcedureId": "m7-rd1-sample-partition-v1",
+      "PartitionId": "calibration-0-95",
+      "StartSampleInclusive": 0,
+      "SampleCount": 96,
+      "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+      "ReferenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+      "ScenarioId": "C8",
+      "SessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+      "OnnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+      "DotnetRuntimeVersion": "10.0.9",
+      "MaxAbsDiff": 0,
+      "MaxRelDiffDefined": 0,
+      "RelDiffUndefinedCount": 0,
+      "AbsP50": 0,
+      "AbsP90": 0,
+      "AbsP99": 0,
+      "AbsP100": 0,
+      "CandidateEvaluations": [
+        {
+          "CandidateId": "illustrative-reporting-1e-3-0",
+          "Atol": 0.001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-4-0",
+          "Atol": 0.0001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-5-1e-5",
+          "Atol": 1E-05,
+          "Rtol": 1E-05,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-6-1e-6",
+          "Atol": 1E-06,
+          "Rtol": 1E-06,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        }
+      ]
+    },
+    {
+      "ProcedureId": "m7-rd1-sample-partition-v1",
+      "PartitionId": "calibration-0-95",
+      "StartSampleInclusive": 0,
+      "SampleCount": 96,
+      "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+      "ReferenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+      "ScenarioId": "B1",
+      "SessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+      "OnnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+      "DotnetRuntimeVersion": "10.0.9",
+      "MaxAbsDiff": 0,
+      "MaxRelDiffDefined": 0,
+      "RelDiffUndefinedCount": 0,
+      "AbsP50": 0,
+      "AbsP90": 0,
+      "AbsP99": 0,
+      "AbsP100": 0,
+      "CandidateEvaluations": [
+        {
+          "CandidateId": "illustrative-reporting-1e-3-0",
+          "Atol": 0.001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-4-0",
+          "Atol": 0.0001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-5-1e-5",
+          "Atol": 1E-05,
+          "Rtol": 1E-05,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-6-1e-6",
+          "Atol": 1E-06,
+          "Rtol": 1E-06,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        }
+      ]
+    },
+    {
+      "ProcedureId": "m7-rd1-sample-partition-v1",
+      "PartitionId": "calibration-0-95",
+      "StartSampleInclusive": 0,
+      "SampleCount": 96,
+      "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+      "ReferenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+      "ScenarioId": "B8",
+      "SessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+      "OnnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+      "DotnetRuntimeVersion": "10.0.9",
+      "MaxAbsDiff": 0,
+      "MaxRelDiffDefined": 0,
+      "RelDiffUndefinedCount": 0,
+      "AbsP50": 0,
+      "AbsP90": 0,
+      "AbsP99": 0,
+      "AbsP100": 0,
+      "CandidateEvaluations": [
+        {
+          "CandidateId": "illustrative-reporting-1e-3-0",
+          "Atol": 0.001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-4-0",
+          "Atol": 0.0001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-5-1e-5",
+          "Atol": 1E-05,
+          "Rtol": 1E-05,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-6-1e-6",
+          "Atol": 1E-06,
+          "Rtol": 1E-06,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        }
+      ]
+    },
+    {
+      "ProcedureId": "m7-rd1-sample-partition-v1",
+      "PartitionId": "calibration-0-95",
+      "StartSampleInclusive": 0,
+      "SampleCount": 96,
+      "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+      "ReferenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+      "ScenarioId": "B16",
+      "SessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+      "OnnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+      "DotnetRuntimeVersion": "10.0.9",
+      "MaxAbsDiff": 0,
+      "MaxRelDiffDefined": 0,
+      "RelDiffUndefinedCount": 0,
+      "AbsP50": 0,
+      "AbsP90": 0,
+      "AbsP99": 0,
+      "AbsP100": 0,
+      "CandidateEvaluations": [
+        {
+          "CandidateId": "illustrative-reporting-1e-3-0",
+          "Atol": 0.001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-4-0",
+          "Atol": 0.0001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-5-1e-5",
+          "Atol": 1E-05,
+          "Rtol": 1E-05,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-6-1e-6",
+          "Atol": 1E-06,
+          "Rtol": 1E-06,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        }
+      ]
+    },
+    {
+      "ProcedureId": "m7-rd1-sample-partition-v1",
+      "PartitionId": "calibration-0-95",
+      "StartSampleInclusive": 0,
+      "SampleCount": 96,
+      "DatasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+      "ReferenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+      "ScenarioId": "B32",
+      "SessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+      "OnnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+      "DotnetRuntimeVersion": "10.0.9",
+      "MaxAbsDiff": 0,
+      "MaxRelDiffDefined": 0,
+      "RelDiffUndefinedCount": 0,
+      "AbsP50": 0,
+      "AbsP90": 0,
+      "AbsP99": 0,
+      "AbsP100": 0,
+      "CandidateEvaluations": [
+        {
+          "CandidateId": "illustrative-reporting-1e-3-0",
+          "Atol": 0.001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-4-0",
+          "Atol": 0.0001,
+          "Rtol": 0,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-5-1e-5",
+          "Atol": 1E-05,
+          "Rtol": 1E-05,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        },
+        {
+          "CandidateId": "illustrative-reporting-1e-6-1e-6",
+          "Atol": 1E-06,
+          "Rtol": 1E-06,
+          "FailingElementCount": 0,
+          "FailingSampleCount": 0,
+          "FirstFailingSampleIndices": [],
+          "WouldPass": true
+        }
+      ]
+    }
+  ]
+}

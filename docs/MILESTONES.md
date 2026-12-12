@@ -61,22 +61,22 @@ Milestone 3 does **not** include official five-repetition benchmarking, Speedup 
 
 ### Milestone 6 — records
 
-Write raw rows immediately after each scenario, then derive paired Speedup and summaries without editing the raw rows. Randomize scenario order. Refuse an official run when the machine is not on AC power.
+Write raw rows immediately after each scenario, then derive paired Speedup and summaries without editing the raw rows. Randomize scenario order. Refuse an official run when the machine is not on AC power. M7 infrastructure implements dual Raw timing / deferred validation persistence and repetition manifests (see Milestone 7).
 
 ### Milestone 7 — official benchmark execution and analysis
 
-Run five official repetitions only after final `N` is frozen (via the Milestone 2 N-selection procedure) and the numerical tolerance policy below is closed. Produce official timing rows, paired Speedup (with correctness gating), and summaries.
+Status: **empirical campaign completed** (G4–G8). Measured results and interpretation: [MILESTONE7_OFFICIAL_RESULTS.md](MILESTONE7_OFFICIAL_RESULTS.md).
 
-Pilot `T256` measurement and N-selection belong to **Milestone 2**. Milestone 7 is official benchmark execution and analysis only.
+Research decisions RD-1–RD-9 are closed ([M7_RD_CLOSURE.md](M7_RD_CLOSURE.md), [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md)). Implementation plan: [MILESTONE7_EXECUTION_PLAN.md](MILESTONE7_EXECUTION_PLAN.md).
+
+Pilot `T256` measurement and N-selection belong to **Milestone 2**.
 
 ## Supporting work: output correctness infrastructure
 
-Supporting validity components (B1 reference store, deferred validation pool, `OutputCopyGuard`, paired Speedup gating, calibration helpers) are implemented in source as described in [OUTPUT_CORRECTNESS.md](OUTPUT_CORRECTNESS.md). This is **not** a new milestone and **not** completion of Milestones 2–7.
+Supporting validity components (B1 reference store, deferred validation pool, `OutputCopyGuard`, paired Speedup gating, calibration helpers, M7 runner/persistence) are described in [OUTPUT_CORRECTNESS.md](OUTPUT_CORRECTNESS.md). Infrastructure completion is **not** completion of the official campaign.
 
-## Open item: numerical tolerance
+## Open empirical item: numeric tolerance freeze
 
-Exact `atol` / `rtol` values are not approved.
-
-Calibration must be performed and frozen before official benchmarking. Official benchmark tables will not be published until that decision is written into the protocol and applied unchanged to the official repetitions. Argmax agreement is a diagnostic, not a substitute for that decision.
+Exact `atol` / `rtol` **values** are not yet frozen. The selection **procedure** is approved (RD-1–RD-3). Calibration must still be executed and a frozen policy with approval evidence recorded before official benchmarking. Argmax agreement is a diagnostic, not a substitute.
 
 Dataset generation and Milestone 1's finite-output checks do not close this item.

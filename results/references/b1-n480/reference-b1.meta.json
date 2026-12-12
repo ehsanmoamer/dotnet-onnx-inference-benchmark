@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "generatedUtc": "2026-12-12T07:16:15.8578553Z",
+  "referenceScenario": "B1",
+  "modelFile": "resnet18-v1-7.onnx",
+  "modelSha256": "4e8f8653e7a2222b3904cc3fe8e304cd8b339ce1d05fd24688162f86fb6df52c",
+  "datasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+  "sampleCount": 480,
+  "datasetSeed": "20261127",
+  "datasetPrngAlgorithm": "PCG-XSH-RR-32",
+  "onnxRuntimeVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+  "dotnetRuntimeVersion": "10.0.9",
+  "executionProvider": "CPU",
+  "sessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+  "outputTensorName": "resnetv15_dense0_fwd",
+  "tensorDimensions": [
+    480,
+    1000
+  ],
+  "dataType": "float32",
+  "binaryFile": "reference-b1-2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9.bin",
+  "binaryFormat": "raw-row-major-ieee754-float32",
+  "byteOrder": "little-endian",
+  "expectedByteLength": 1920000,
+  "binarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9"
+}

@@ -1,0 +1,19 @@
+{
+  "runId": "m7-g8-20261212075554Z",
+  "gitHead": "636fab596b382b934dfe7f0422dd138389404244",
+  "repetition": 2,
+  "scenarioId": "B1",
+  "scenarioOrderSeed": 20261129,
+  "manifestId": "m7-g8-20261212075554Z-rep2",
+  "manifestContentSha256": "d3fb4ac03030743afb65bb32a42439b3804f594d154fb40b407b66db91540b1e",
+  "elapsedMs": 14056.7245,
+  "executionOutcome": "Success",
+  "bufferCompleteness": "Complete",
+  "datasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+  "modelSha256": "4e8f8653e7a2222b3904cc3fe8e304cd8b339ce1d05fd24688162f86fb6df52c",
+  "ortVersion": "1.32.0.0 (1.32.0\u002Bfab30a46491a40f5e4c968b80e8a59acbbb91b53)",
+  "dotnetVersion": "10.0.9",
+  "sessionConfiguration": "ExecutionMode=ORT_SEQUENTIAL;IntraOpNumThreads=1;InterOpNumThreads=1;GraphOptimizationLevel=ORT_ENABLE_ALL;CpuArena=1",
+  "isOfficial": true,
+  "recordKind": "raw-timing"
+}

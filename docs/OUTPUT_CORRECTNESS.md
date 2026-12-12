@@ -11,20 +11,29 @@ This document describes the implemented supporting validity infrastructure. It d
 - Compare raw scores from `resnetv15_dense0_fwd` (no Softmax).
 - Full correctness validation is outside timed `Execute`.
 - `OutputCopyGuard` is a minimal timed-path safety copy helper, **not** the acceptance test.
-- Common acceptance form (values pending calibration): `|x - r| <= atol + rtol * |r|`.
+- Common acceptance form (RD-2/RD-3): `|x - r| <= atol + rtol * |r|` with **no** near-zero special cases. Numeric values remain unset until a frozen policy with approval evidence exists (G4).
+- Calibration/confirmation partitions (RD-1): samples 0–95 / 96–479 on frozen N=480.
+- G6 is a hard pre-campaign gate (RD-5). Official campaign not authorized by infrastructure alone.
 
 ## Components
 
 | Component | Role |
 |---|---|
+| `Inference/ApprovedInferenceSession.cs` | Official Session+options factory/wrapper; owns disposal (Session before Options) |
 | `Validation/OutputCopyGuard.cs` | O(1) name/type/shape/count/bounds checks + contiguous copy inside `Execute` |
 | `Validation/OutputReferenceStore.cs` | Content-addressed `reference-b1-<sha256>.bin`, `reference-b1.meta.json`, persistent `reference-b1.lock` |
+| `Validation/B1ReferenceWorkflow.cs` | Explicit untimed B1 create/verify via approved wrapper + BatchStrategy B1 |
 | `Inference/BatchStrategyExecutor.cs` | Authoritative B1 (batch size 1) path; `BatchSizeOneExecutor` is an untimed facade over it for explicit reference/repeatability CLI |
+| `Measurement/FrozenDatasetIdentity.cs` | Normative N=480 SHA/length/metadata gate for official path |
 | `Measurement/ValidationBufferPool.cs` | Option C pool: budget check, allocate, NaN pre-touch outside timing |
 | `Validation/OutputComparer.cs` | Deferred structural + numerical + diagnostic checks |
 | `Measurement/DeferredValidationRunner.cs` | Post-study validation over retained buffers |
+| `Measurement/G6ConfirmationGate.cs` | Hard confirmation-partition gate for all eight scenarios |
+| `Measurement/OfficialBenchmarkRunner.cs` | 5×8 runner infrastructure; official timed Execute disabled without G8 authorization; `--m7-dry-run` |
+| `Persistence/*` | Repetition manifests, immutable Raw timing records, deferred validation records |
 | `Measurement/PairedSpeedupAggregator.cs` | Paired Speedup only when S1 and scenario are both valid in the same repetition |
-| `Calibration/ToleranceCalibrationSupport.cs` | Calibration helpers; does **not** freeze official atol/rtol |
+| `Calibration/*` | Partition specs, candidate evaluation/reporting; does **not** silently freeze official atol/rtol |
+| `Validation/FrozenTolerancePolicyDocument.cs` | Durable frozen policy load/verify (requires approval evidence) |
 
 ## Reference lifecycle
 
@@ -68,25 +77,26 @@ These behaviors exist in code today and do not require the full timed study runn
 - **Status taxonomy:** `Valid`, `ValidWithDiagnosticNote`, `InvalidStructural`, `InvalidNumerical`, `PendingCalibration`, `Aborted`.
 - **Summary gating:** only `Valid` and `ValidWithDiagnosticNote` are summary-eligible; `PendingCalibration` is structurally sound but not numerically accepted and is not summary-eligible.
 
-### Deferred until the full timed study runner
+### Official runner / Raw persistence (M7 infrastructure)
 
-The approved **hybrid** orchestration (abort global infrastructure failures; continue other scenarios after a scenario-local `Execute` failure while preserving raw timing rows; assign study-level `Aborted` when required) is **not** executable yet. Primitives above support that policy; the multi-scenario timed loop that applies it end-to-end is not implemented.
+`OfficialBenchmarkRunner` implements gate preflight, repetition-manifest durability before timing, dual Raw/validation persistence, and RD-6 fail-closed abort (no resume). **Official timed Execute remains disabled** unless a separate G8 authorization is present; `--m7-dry-run` never produces official performance rows.
 
-Do not treat this document as claiming the complete hybrid study loop already runs.
+Raw timing records require usable `elapsedMs`, reference the persisted repetition manifest, and never include deferred validation status. Raw persistence failure aborts the campaign and preserves earlier Raw files.
 
-## Tolerance calibration (pending)
+## Tolerance calibration (procedure closed; values pending)
 
-`TolerancePolicy.Pending` leaves `atol`/`rtol` unset. Structurally valid comparisons under a pending policy report `PendingCalibration` (not `InvalidStructural`) and remain ineligible for correctness-approved summaries until a frozen policy is supplied after an approved calibration procedure on the same hardware, .NET, and ONNX Runtime as official runs.
+Procedure and reporting rules are closed (RD-1–RD-3). `TolerancePolicy.Pending` still leaves numeric `atol`/`rtol` unset until a `FrozenTolerancePolicyDocument` with explicit approval evidence is loaded (G4). Structurally valid comparisons under a pending policy report `PendingCalibration` and are not summary-eligible.
 
-Do not fit thresholds to official benchmark results. Do not multiply observed errors by an arbitrary factor.
+Do not fit thresholds to official benchmark results. Do not multiply observed errors by an arbitrary factor. Confirmation failures must not auto-enlarge tolerances (RD-2).
 
 ## Paired Speedup gating
 
 `Speedup(r,X) = elapsed(r,S1) / elapsed(r,X)` only when both timing rows exist and both `(r,S1)` and `(r,X)` are summary-eligible. Exclusions are reported by reason. Raw timing rows are not deleted.
 
-## What is not implemented yet
+## What is not done yet (empirical / authorization)
 
-- Full five-repetition timed study runner loop (hybrid orchestration). Strategy executors themselves are implemented in Milestone 3; see [MILESTONE3_CONCURRENT_BATCH.md](MILESTONE3_CONCURRENT_BATCH.md).
-- Execution of calibration or official benchmarks.
-- Frozen production `atol`/`rtol` values.
-- On-disk B1 reference for the frozen N = 480 dataset (generate explicitly when authorized).
+- Execution of calibration observations on the frozen N=480 dataset.
+- On-disk B1 reference artifact for frozen N=480 (explicit create when authorized; RD-4/RD-8).
+- Frozen production `atol`/`rtol` values with approval evidence (G4).
+- G6 confirmation evidence under that frozen policy.
+- G8 authorization and the official 5×8 timed campaign.

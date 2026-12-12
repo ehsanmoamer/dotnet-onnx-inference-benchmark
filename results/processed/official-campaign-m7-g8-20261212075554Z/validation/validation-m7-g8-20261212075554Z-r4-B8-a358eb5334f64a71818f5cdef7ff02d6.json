@@ -1,0 +1,12 @@
+{
+  "runId": "m7-g8-20261212075554Z",
+  "repetition": 4,
+  "scenarioId": "B8",
+  "validationStatus": "Valid",
+  "isSummaryEligible": true,
+  "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+  "referenceBinarySha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+  "maxAbsDiff": 0,
+  "maxRelDiff": 0,
+  "recordKind": "deferred-validation"
+}

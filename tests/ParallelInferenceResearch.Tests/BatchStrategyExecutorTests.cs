@@ -60,7 +60,9 @@ public class BatchStrategyExecutorTests
         Assert.Contains(nameof(BatchSizeOneExecutor.ExecuteToNewArray), methods);
         Assert.DoesNotContain(methods, name => name.Contains("RunOne", StringComparison.OrdinalIgnoreCase));
 
-        var intoBuffer = typeof(BatchSizeOneExecutor).GetMethod(nameof(BatchSizeOneExecutor.ExecuteIntoBuffer));
+        var intoBuffer = typeof(BatchSizeOneExecutor).GetMethod(
+            nameof(BatchSizeOneExecutor.ExecuteIntoBuffer),
+            [typeof(InferenceSession), typeof(SessionOptions), typeof(ModelContract), typeof(FlatFloat32Dataset), typeof(OfficialBufferSlot)]);
         Assert.NotNull(intoBuffer);
         var bodyIl = intoBuffer!.GetMethodBody()?.GetILAsByteArray();
         Assert.NotNull(bodyIl);

@@ -1,0 +1,734 @@
+{
+  "schemaVersion": "1.0",
+  "status": "g8-official-campaign-pass",
+  "gate": "G8",
+  "generatedUtc": "2026-12-12T08:11:02.7729449Z",
+  "runId": "m7-g8-20261212075554Z",
+  "campaignRoot": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z",
+  "authorization": "Explicit user authorization in chat (G8 official timed campaign).",
+  "timedRunsCompleted": 40,
+  "expectedTimedRuns": 40,
+  "allFortyRunsCompleted": true,
+  "campaignPassed": true,
+  "aborted": false,
+  "abortReason": null,
+  "warnings": [],
+  "datasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+  "b1ReferenceSha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+  "frozenPolicyPath": "D:/Parallel Algorithms/results/processed/calibration/frozen-tolerance-policy-m7-shared-1e-6.json",
+  "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+  "g6EvidencePath": "D:/Parallel Algorithms/results/processed/calibration/g6-confirmation-evidence-m7-g6-20261212075023Z.json",
+  "g6EvidenceSha256": "b7b8c584d17cf45056ea9400b584bf4aee985937e8c3e1c4b1318549fd2296f9",
+  "gitHead": "636fab596b382b934dfe7f0422dd138389404244",
+  "correctness": {
+    "allSummaryEligible": true,
+    "perScenario": [
+      {
+        "scenarioId": "S1",
+        "reports": [
+          {
+            "repetition": 0,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 1,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 2,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 3,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 4,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          }
+        ]
+      },
+      {
+        "scenarioId": "C2",
+        "reports": [
+          {
+            "repetition": 0,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 1,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 2,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 3,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 4,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          }
+        ]
+      },
+      {
+        "scenarioId": "C4",
+        "reports": [
+          {
+            "repetition": 0,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 1,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 2,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 3,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 4,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          }
+        ]
+      },
+      {
+        "scenarioId": "C8",
+        "reports": [
+          {
+            "repetition": 0,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 1,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 2,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 3,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 4,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          }
+        ]
+      },
+      {
+        "scenarioId": "B1",
+        "reports": [
+          {
+            "repetition": 0,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 1,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 2,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 3,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 4,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          }
+        ]
+      },
+      {
+        "scenarioId": "B8",
+        "reports": [
+          {
+            "repetition": 0,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 1,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 2,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 3,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 4,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          }
+        ]
+      },
+      {
+        "scenarioId": "B16",
+        "reports": [
+          {
+            "repetition": 0,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 1,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 2,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 3,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 4,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          }
+        ]
+      },
+      {
+        "scenarioId": "B32",
+        "reports": [
+          {
+            "repetition": 0,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 1,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 2,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 3,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          },
+          {
+            "repetition": 4,
+            "status": "Valid",
+            "isSummaryEligible": true,
+            "maxAbsDiff": 0
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "summaryPath": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/official-campaign-summary.json",
+    "summarySha256": "555902ffec0c1d6be9ab30535fe97b0821f8052fe90629f8e426069de684769b",
+    "correctnessCsvPath": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/correctness.csv",
+    "correctnessCsvSha256": "fda445ecf599cb1c66ef1da110d4b8cc7d4061b6df17bd17975f5feb75d5b389",
+    "manifestPaths": [
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/manifests/repetition-manifest-m7-g8-20261212075554Z-r0.json",
+        "sha256": "a27e87b3f798c279945df457d2319f4fadf807b409984eeb8f49056f74e0a374"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/manifests/repetition-manifest-m7-g8-20261212075554Z-r1.json",
+        "sha256": "2fad4050b835cd2bad9e8d0e5beae7e57c63e3397b0e96c9432da067db35e15d"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/manifests/repetition-manifest-m7-g8-20261212075554Z-r2.json",
+        "sha256": "bffc22ced4a5c72349d09b8b8c32299b8baf50aa2ebf239db18d416c94ae8208"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/manifests/repetition-manifest-m7-g8-20261212075554Z-r3.json",
+        "sha256": "58d21fb99956cdcc6fab51f9cd0c2ae5c6569b2c1af03edd18c143ebc2d309f9"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/manifests/repetition-manifest-m7-g8-20261212075554Z-r4.json",
+        "sha256": "228d941a259323590f0782449b146f6ccb49796d9b1871f7080b1fd1ea34f07a"
+      }
+    ],
+    "rawPaths": [
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r0-B1-2b93a190eaa04fe68c10d246fd91f3de.json",
+        "sha256": "61408e5004b2fdb05741c7f69216424ed52c78b254aa7f75cf74f43421a917a1"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r0-B16-4cb06101a5914bf687c60b730141ff13.json",
+        "sha256": "1afb475ecca24565dc392ae2624fe9c9b2ef32cb8efeee664a1fac8a938524fe"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r0-B32-61a48b90f0bf42b89ef61fc4edb8d05c.json",
+        "sha256": "7238393e13f2b530144f044679f27f2bd85b929175c8eb9d0338cbf695b730ec"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r0-B8-bceffbfbde8640e9aaf37c95efb56366.json",
+        "sha256": "6b6139d038143ece52a6bdc7c3ea9018d858e555c35b585bbe491d05bcb0ffe9"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r0-C2-91f05f0cd2d74038957b17ad2b01ae58.json",
+        "sha256": "5cdefe7bd9205945b573ae1a95291e33ebf8d536a14f2d2a589ca5d5c747d6d6"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r0-C4-13a10bf8da214422b3f8b20e7f09f4ff.json",
+        "sha256": "bcb339fdb7706aacea8efa78cb9be04df39c74595820f7b4cce698a29bf94730"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r0-C8-cac0657fa43d4beb9ccd04482cc690da.json",
+        "sha256": "fb012ed3aa20d0a2745b435de29f0820d95df5318e35e60ed6236b748a6b0d5f"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r0-S1-6a3c113f72a84674a45efbf3fdd653ab.json",
+        "sha256": "1f42f1296a95c575e1873faf48c42b4a9167d5b7f7f844fb5a3347375a246fe9"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r1-B1-684dcfc77e9149e485649563f169b3ed.json",
+        "sha256": "33d452f34c2c8ef44e2547020578901fc942b5cf460d9f69f3099b55488a186a"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r1-B16-5d9cdaddb4dc4bc091598ee2aae6c85a.json",
+        "sha256": "cc3c6498fe14df757a7f0b4a40388f1b58226c03ce3bc37783e88798868e42e9"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r1-B32-ea87cbe8da424682b4e47bf782f1e25f.json",
+        "sha256": "8b04c6a6176da205a5e91fa089e8cc7306c64559fb659d4015c8ecb50d9bcc9e"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r1-B8-9c699ba4c90941fa9d0a3290250ef169.json",
+        "sha256": "17e62708b3ba5689ae5af01aa3d2b9db28d8532a7fac94076a71fa9def3eca05"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r1-C2-1c2360ad306e4935bc72ca7d9b62c381.json",
+        "sha256": "932af25e3a0d7c35b80f1c204a02f1d9040f1866812539145f8dbf1af304fe4d"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r1-C4-d75b8a0cebd24135a5755b65c5c7dee1.json",
+        "sha256": "14eef65cc2fb446f017fea9163b4a91f533e8bab74c7217cbd25c44148677396"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r1-C8-2f45bf65ee3543979bb2977dc829c890.json",
+        "sha256": "f7c6d7695485d3f5ef2fc34212df82e3e3b6e3373e737e15f7f6a7644bcdb69f"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r1-S1-91c088ba40b44de5ab88222c26bab102.json",
+        "sha256": "6d91e667d7d86866d926bc74b40f606c03be2783bcbeb24d64b0192e544867cb"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r2-B1-64ee776c62bf428e949fdc0963c19630.json",
+        "sha256": "06ab2c3967c90e4d5c9b20ec610aa7ea714e4c0d734ed07cd0a842501e536a61"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r2-B16-0a2dfaf35e5a4db4b1b2e914f2f06c02.json",
+        "sha256": "2198f13cbbb9cd54a481db7c69a2dc342a68e64ca39ef21f73b4db7565b412e0"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r2-B32-5f45164769814ee8b47cf0eda6e7dff2.json",
+        "sha256": "e416342bfb0c6543fba603fba841350c80b6efa14df2054119a0f6bf12723c4b"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r2-B8-3df1465495d44b45afc4694e3bdc7b5f.json",
+        "sha256": "4acc1b593d0fd472d7ad1055b1b0d401b917f07312d9a9baa5c2c65e8ba01e4d"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r2-C2-39ca8d6be9cc47928e81e426017e443b.json",
+        "sha256": "aab3e769deaac56e1f9290d9e8ab13ea79a8e376198b7069a30c2a712398327f"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r2-C4-fb41a781fdea451b8d06840a2becbaae.json",
+        "sha256": "7a44f2fa41257e643a26996ecde779e49e929bc6f1a4f8aeb04dfdf554a1d2a3"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r2-C8-cf6c9f11da50466cb4da261af1a1af74.json",
+        "sha256": "559d52520f23617a8a86a95437bd17f8faa9c6ea00d64262489d41392b1aa066"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r2-S1-3285301d085f4bf6bbfd7f6eb8a4092b.json",
+        "sha256": "5c1c48095c9ecf4c59d0cb95ab16d0b45081d0a067989ac36e2a7fea607f67ee"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r3-B1-3c15a8ed6a284ef2aca2df6d300a2591.json",
+        "sha256": "6ddf56d23efae77dde66cf63b56d6390fbf5d22d3b694d51766af5f9784eb45b"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r3-B16-389a7bd8de354bbf8059bee8270653d8.json",
+        "sha256": "eecbf4827967cd506b9d6059863590fec18031916eff9999d9ad0891632d33cd"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r3-B32-9d76a7c1c8074eb5b27c74f1ec507dbd.json",
+        "sha256": "8ea99be2309d556c3b13251492fc092753bd7cbdcaf5a763f360c2405d5820a2"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r3-B8-915579017fc44ca69afcf26ebff2b823.json",
+        "sha256": "37f4821f6b2c6529b709ebe955b965167883ae1437c5828a173be372133201c0"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r3-C2-a745a418c90c445e9af29aa7ead891dc.json",
+        "sha256": "1628b3f0f9d327f8cb054a0c39d35c801e1076003e0edd2eadf79607713cc288"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r3-C4-8dd7f0e13ebd4ed3af0e54ea4483b21a.json",
+        "sha256": "9eb5e44acd5a768a3a2028abf0c6f23e106bf60e6a52d4189ffc7829dc6992c9"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r3-C8-3243eb96ec8f468fa46e09c6167c6d29.json",
+        "sha256": "f85500340b3f092f4e140bdaf7d1006344940729454f58fc70282fdea10738a9"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r3-S1-1fe1015df3b94133ab153a191aa8c09a.json",
+        "sha256": "16778b5b682844fb4781061c14c19b9d50480d7a75da62203ca960f5e0d9041b"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r4-B1-4419ee4829724936ae5824c09a9a0df8.json",
+        "sha256": "aaa7fff626744b73cce9539b736233dc07a6b373639fee11f8accbc8bf38f079"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r4-B16-6f456a701d274060aa12cb9a2df6d799.json",
+        "sha256": "3fe193fd20c23eef30510b3f393aad70e368bdaf1bd4b448cbad0ffc6b253389"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r4-B32-6354024f86494cbba35b95be1d9ce11c.json",
+        "sha256": "842aa39b61c5842ffa0dc2882991e0fb6ff127ecdafad646aa115f6dc469e3f2"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r4-B8-00f09f4aa2984f6eaa8b5e1144e91733.json",
+        "sha256": "b9d97e37c74eaa8a1d3ef0f13a4a64bb2ee7c79e5ddc0094f42758c95ac0e5c2"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r4-C2-2cb628dd211d4a3f888574c1432f663e.json",
+        "sha256": "cb672734d14cb5c02c6a37f62158ccb2408a967c53f8af81f351962189554584"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r4-C4-39559f50f12347969739727628f49c59.json",
+        "sha256": "fa88c9393b0e625a3a9349296f1aee6d18e33b97575c90bbf637677b136215c2"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r4-C8-525ef0f7b97045678127dc4745b9602c.json",
+        "sha256": "13fbe8692a4cf28618b5d9773d6056588b0b653371f3897bcea6fbd2755f9694"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/raw/raw-m7-g8-20261212075554Z-r4-S1-746d1b3393d9442d9d00c72f47214fbd.json",
+        "sha256": "e8e87fe9774c15c0d3ca56128344b59a4c7520beef546218f611576436be00b9"
+      }
+    ],
+    "validationPaths": [
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r0-B1-64ca6e89664c4f23bf330d736a804f5a.json",
+        "sha256": "fab919b80d8043328e4320fef312ed25a949d87814e25c5d2b95d696d746a070"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r0-B16-5fb07c77e82c44f7b67094928e12ea19.json",
+        "sha256": "370e978b811c74b6bf1947f5e50904e30bb80ba7b300bca85ebfdc326da71764"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r0-B32-2b12fccd49934de797a85d3ca9203f2a.json",
+        "sha256": "7402b8eccdf1ed5bfb55bd04412f80ce38fc5fe803c5b1711447c0a51eb578f4"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r0-B8-8a1b90af29f0427ba59509830923ef8e.json",
+        "sha256": "6f7ca9cc425641e49b5a3a48c05ef82deeaabb41ea85d1aca01360f0f08e73af"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r0-C2-5a6669f0d9994ca68e9f7212a4e09dac.json",
+        "sha256": "6149a7be6d4b439b2e07ca392d8cd94e7d7dcd82c3badced328d56400d1ec6ff"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r0-C4-67369edadfde4dd6be543c3b98ebd6c9.json",
+        "sha256": "924420f5d77f67030f6881e2273697da4a5d988e57ace9d1e973d1f3569df226"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r0-C8-a08dc303c3e5411dac19cce3cb5bdd0b.json",
+        "sha256": "f9ace6dafef81566e78aa230f31fe0914ac5c0996d1495a3ac52421d0affde23"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r0-S1-4fa3d5020a0946ce80f9f49f447ae1bb.json",
+        "sha256": "5e3dc94a55aa2c454241ba3e7a48a63bf7f7d6ecdf383696562a3bc6cddbf074"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r1-B1-a7ba898b7ba546578c6a340b57e9f766.json",
+        "sha256": "51904ee4360be5d3ed0897cd311e4c79f272331d92543963aa375f058d78e817"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r1-B16-1f3a9c79c88447de8205ab64fe6c58f0.json",
+        "sha256": "1f46a22aa7c4c7d836894ccd7b3d4520201150bbcf9f9d36191c4ba7521b882e"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r1-B32-6760ea27021946e2b5df8c9fff46b328.json",
+        "sha256": "94720922d15db84832e562880a0a60710fe41efbdc2749afa4859220a9f7971a"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r1-B8-e7c576cee8f84442baa3a4d777a2edaf.json",
+        "sha256": "4b79edc785cc99d3069bcf465ee95a378bc74b6ef7e19951ab5a8c1e99bd3cfc"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r1-C2-54d4015f31254017bab18940353da643.json",
+        "sha256": "9a8878c53bf675d676425c9b05b66d59187131f3bbf0d270f25c6b22fd354eac"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r1-C4-0b3dd123fa214531844f9cc904ab9bb2.json",
+        "sha256": "697a64b51a4fca94c9562161d2dfe02719fd9440136ea2abd7cf3ac2c3aab2e8"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r1-C8-179dfb5fa5d54ce097d3acc2960ebf8e.json",
+        "sha256": "b9b39e9865e5291ae27976eb93fa1c50141cdae419be0b1f86859ab819145acf"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r1-S1-1dfa9a49192d4829bb9cc578df5d1f16.json",
+        "sha256": "0055f751e67691a63b3578d7faad9099249daa6fd1b87a1ce2e443551d70e963"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r2-B1-400efcacf0c14a189311b1b6b8c6e8d6.json",
+        "sha256": "27a807a01a20c04c1ad323785e9dbef5ede75ff79cb8b88892e143b30786adb4"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r2-B16-f765db764d7443e1a27e16f12dd6bd74.json",
+        "sha256": "6db5e17944aff73e7b4f5493c98af88dd0a1e6811ca33bfec1bab4fa0727a816"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r2-B32-5ada0992eeb746b48651b9784f6f09f2.json",
+        "sha256": "83f3b62783da8dcc6025ef304f382a848bdb83958806552674ce8975b918dc3d"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r2-B8-5cd747df428642d5b96d805c122e4989.json",
+        "sha256": "6748fc532a82f1e86b49abaed06f2300788c2b2bd9681e612194f754f78cf3d2"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r2-C2-e2df58b0c6ce441790fa97804a5d0461.json",
+        "sha256": "1dc93d936ce537b73a0cbaa93bece569f546287df00345c2a11b695fd9391c7b"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r2-C4-ac6f4dd11cd54bd2b113ed084b960461.json",
+        "sha256": "8560aefc07f3a208cf15dfe79e91b8753aef6548c5ed909c9fe8d596e2fcfa3a"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r2-C8-dd6facc318014d72900e15883ef07d54.json",
+        "sha256": "c1c36bb476261aff2a16d5e012341eabedcf2b7402537b423846f907d687acb1"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r2-S1-1d763e939feb483097b4c07fa69d01db.json",
+        "sha256": "7df3a986a512db1e8e90516891de09a486508a527bc08177f7a8cac8b0a1b1d8"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r3-B1-3b39a0bf487947a7b7aee7d2230e50bc.json",
+        "sha256": "cb28fdd16b624df028adbe6de3b7116ba9b868a01c50ebb5eef4d352cafae7e6"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r3-B16-64c126018f7846edb11d7c607e0e2f86.json",
+        "sha256": "7e987f3fb6d481f76543861545f48da6b59569584543a0399a98c82fe687d7fd"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r3-B32-8f78efc992f9477cb64ead4be9c41fca.json",
+        "sha256": "c316c03ad6267a8aeb61ad6520429b7ef932877aa5f3c2eef913260986f8d656"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r3-B8-297a027fdc2d4289979be25343e1d743.json",
+        "sha256": "e6dc78ba9dfbeee069d927caa1817d2ad082198e9e1d211040cda68138c86f9f"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r3-C2-95fae3daeac74eafad909a436d8d9d8b.json",
+        "sha256": "2b20e5a6c401a526d2840fe6e506b01e00870a9b85cfb2fa38439400d8cd1e1c"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r3-C4-aded9501e3b248a3ae873da6f19c05de.json",
+        "sha256": "564c6e504c1f713cc55d1abdb4682ea60caecbe23aac6861a42a0b52687ac060"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r3-C8-df2a43cc37e24b4e93b2a00ad41c4fba.json",
+        "sha256": "4fc65d559964bdeb15a878a12f3b34291e0ffed568c93d0ae65e756b39d9e2b6"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r3-S1-765b500c2913420da04c61298d23578b.json",
+        "sha256": "7f2e44e3569d1aea593df529da63a4f3a0be81b225f19aa84a6d6046b1e8edaa"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r4-B1-d027d6a9aa8d4531adee26d414ad1188.json",
+        "sha256": "975751090048083bca60db63c8e70818634ddb00f01dbd5a34394b0fb2d52820"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r4-B16-e15021d3cc7341ffa80a28d8ab7e52c0.json",
+        "sha256": "f560bf4c06aaf8a14422fcd3f62de642728910fcbaee4d8c06bdad39092be1ad"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r4-B32-80911c7d7e2a4e3d9479565a024bf89d.json",
+        "sha256": "60f136deb64a785dd76ebe6b5e1f5bc131725043f75b2b3554a43ed24f0ee79d"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r4-B8-a358eb5334f64a71818f5cdef7ff02d6.json",
+        "sha256": "8069e10269fdb1d332262873ce34cdcfbcf9ebe957fd87cc74ec0025c7eee632"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r4-C2-9a32af10ca954e5495beaf7ede03ada8.json",
+        "sha256": "c0b3770635f61f1d3cbbd27c56badae0f93ab1978920356845c9c84180447b02"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r4-C4-291394abf5314b98acef585e9e7e3fe4.json",
+        "sha256": "eed222edb3b5bebca811ba734108671c932ca223f29f833250583af6f8eb1c34"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r4-C8-95979217a4a54ca6a1603d831a3afc83.json",
+        "sha256": "f054afc86a611333ed7476f21bebb73ffe1214ef0f8a18c01fa5ad03c8fb79aa"
+      },
+      {
+        "path": "D:/Parallel Algorithms/results/processed/official-campaign-m7-g8-20261212075554Z/validation/validation-m7-g8-20261212075554Z-r4-S1-45a0c49c197848468b6dfc9671af2164.json",
+        "sha256": "6ca213adf4fb5f5eb1b56a95ebb9d3e976407098cdc54b6dc44282c7e8c6e753"
+      }
+    ]
+  },
+  "timingThroughputSpeedupSummary": [
+    {
+      "scenarioId": "S1",
+      "timedRunCount": 5,
+      "meanElapsedMs": 14127.847100000003,
+      "medianElapsedMs": 14058.8985,
+      "meanThroughputSamplesPerSec": 33.975452636375145,
+      "medianSpeedupVsS1": null,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "C2",
+      "timedRunCount": 5,
+      "meanElapsedMs": 7281.41302,
+      "medianElapsedMs": 7248.4552,
+      "meanThroughputSamplesPerSec": 65.92127086893363,
+      "medianSpeedupVsS1": 1.940503285922873,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "C4",
+      "timedRunCount": 5,
+      "meanElapsedMs": 4047.7366200000006,
+      "medianElapsedMs": 4033.9215,
+      "meanThroughputSamplesPerSec": 118.58479072682351,
+      "medianSpeedupVsS1": 3.5063757689752815,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "C8",
+      "timedRunCount": 5,
+      "meanElapsedMs": 2688.2995600000004,
+      "medianElapsedMs": 2693.2119,
+      "meanThroughputSamplesPerSec": 178.55153017247824,
+      "medianSpeedupVsS1": 5.245931171414158,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "B1",
+      "timedRunCount": 5,
+      "meanElapsedMs": 14115.687419999998,
+      "medianElapsedMs": 14122.1932,
+      "meanThroughputSamplesPerSec": 34.00472011868906,
+      "medianSpeedupVsS1": 1.0057964428341752,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "B8",
+      "timedRunCount": 5,
+      "meanElapsedMs": 13696.993259999997,
+      "medianElapsedMs": 13719.1693,
+      "meanThroughputSamplesPerSec": 35.04418750075373,
+      "medianSpeedupVsS1": 1.0242043590787964,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "B16",
+      "timedRunCount": 5,
+      "meanElapsedMs": 13666.177780000002,
+      "medianElapsedMs": 13619.32,
+      "meanThroughputSamplesPerSec": 35.12320765374969,
+      "medianSpeedupVsS1": 1.0325290490885535,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "B32",
+      "timedRunCount": 5,
+      "meanElapsedMs": 13910.22146,
+      "medianElapsedMs": 13772.5007,
+      "meanThroughputSamplesPerSec": 34.50699914306037,
+      "medianSpeedupVsS1": 1.0367607376962684,
+      "allRepetitionsSummaryEligible": true
+    }
+  ]
+}

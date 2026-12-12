@@ -1,0 +1,20 @@
+{
+  "manifestId": "m7-g8-20261212075554Z-rep0",
+  "runId": "m7-g8-20261212075554Z",
+  "repetition": 0,
+  "scenarioOrderSeed": 20261127,
+  "shuffleAlgorithmName": "FisherYates-SystemRandom",
+  "prngImplementation": "System.Random(seed)",
+  "orderedScenarioIds": [
+    "B32",
+    "B8",
+    "C8",
+    "S1",
+    "B16",
+    "C2",
+    "B1",
+    "C4"
+  ],
+  "contentSha256": "f3c9f6ef3510a621a2db2e7d695fb16320329a468d7387a445cde6861af13baa",
+  "generatedUtc": "2026-12-12T07:57:05.7047112Z"
+}

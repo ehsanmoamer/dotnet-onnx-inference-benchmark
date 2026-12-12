@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0",
+  "status": "g6-confirmation-pass",
+  "gate": "G6",
+  "generatedUtc": "2026-12-12T07:51:47.3343167Z",
+  "partitionId": "confirmation-96-479",
+  "startSampleInclusive": 96,
+  "sampleCount": 384,
+  "datasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+  "b1ReferenceSha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+  "frozenPolicyPath": "D:/Parallel Algorithms/results/processed/calibration/frozen-tolerance-policy-m7-shared-1e-6.json",
+  "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+  "atol": 1E-06,
+  "rtol": 1E-06,
+  "formulaVersionId": "protocol-raw-score-v1",
+  "allEightScenariosRequired": true,
+  "passed": true,
+  "summary": "G6 passed: all eight scenarios summary-eligible on confirmation partition.",
+  "scenarios": [
+    "S1",
+    "C2",
+    "C4",
+    "C8",
+    "B1",
+    "B8",
+    "B16",
+    "B32"
+  ],
+  "reports": [
+    {
+      "scenarioId": "S1",
+      "status": "Valid",
+      "isSummaryEligible": true,
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0,
+      "failingElementCount": 0,
+      "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+      "message": null
+    },
+    {
+      "scenarioId": "C2",
+      "status": "Valid",
+      "isSummaryEligible": true,
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0,
+      "failingElementCount": 0,
+      "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+      "message": null
+    },
+    {
+      "scenarioId": "C4",
+      "status": "Valid",
+      "isSummaryEligible": true,
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0,
+      "failingElementCount": 0,
+      "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+      "message": null
+    },
+    {
+      "scenarioId": "C8",
+      "status": "Valid",
+      "isSummaryEligible": true,
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0,
+      "failingElementCount": 0,
+      "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+      "message": null
+    },
+    {
+      "scenarioId": "B1",
+      "status": "Valid",
+      "isSummaryEligible": true,
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0,
+      "failingElementCount": 0,
+      "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+      "message": null
+    },
+    {
+      "scenarioId": "B8",
+      "status": "Valid",
+      "isSummaryEligible": true,
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0,
+      "failingElementCount": 0,
+      "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+      "message": null
+    },
+    {
+      "scenarioId": "B16",
+      "status": "Valid",
+      "isSummaryEligible": true,
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0,
+      "failingElementCount": 0,
+      "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+      "message": null
+    },
+    {
+      "scenarioId": "B32",
+      "status": "Valid",
+      "isSummaryEligible": true,
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0,
+      "failingElementCount": 0,
+      "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+      "message": null
+    }
+  ]
+}

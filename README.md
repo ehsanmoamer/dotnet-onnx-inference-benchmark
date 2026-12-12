@@ -16,11 +16,11 @@ Classification accuracy, model training, and GPU execution are outside the study
 
 ## Current status
 
-**Milestone 1 is complete and approved.** The program loads ONNX Model Zoo ResNet-18, validates the model interface, and runs two functional inference checks.
+**Milestone 1–3 are complete** (session verification; N=480 freeze via WP3 duration estimation; strategy executors). Milestone 7 **software infrastructure** (session wrapper, gates, calibration tooling, official runner dry-run paths) is implemented; see [docs/MILESTONE7_EXECUTION_PLAN.md](docs/MILESTONE7_EXECUTION_PLAN.md).
 
-No official performance benchmark has been conducted. This repository does not report Throughput, Speedup, scalability, or any other performance finding. Sequential, Concurrent, and Batch benchmark strategies are planned and are not implemented.
+No official performance benchmark has been conducted. This repository does not report Throughput, Speedup, scalability, or any other performance finding. The official 5×8 campaign is **not authorized**.
 
-The numerical tolerance policy for comparing outputs across strategies is an open research-protocol decision. See [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md).
+Numeric `atol`/`rtol` values are not frozen yet. The M7 selection procedure (RD-1–RD-9) is closed in [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md) and [docs/M7_RD_CLOSURE.md](docs/M7_RD_CLOSURE.md).
 
 ## Verified technical environment
 

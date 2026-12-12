@@ -1,0 +1,344 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "m7-g8-20261212075554Z",
+  "generatedUtc": "2026-12-12T08:11:02.7625700Z",
+  "sampleCount": 480,
+  "repetitionCount": 5,
+  "scenarioCount": 8,
+  "timedRunCount": 40,
+  "expectedTimedRunCount": 40,
+  "datasetSha256": "a1cbe6ca11473f7479d2a5af40435834435960c87dd5045be1aad6788f156e35",
+  "b1ReferenceSha256": "2bee7559b469688e31e53458d5219861081a3ba69dc794d71e26c5fc81780ef9",
+  "policyId": "m7-shared-atol1e-6-rtol1e-6-v1",
+  "g6EvidencePath": "D:/Parallel Algorithms/results/processed/calibration/g6-confirmation-evidence-m7-g6-20261212075023Z.json",
+  "correctnessAllSummaryEligible": true,
+  "perScenario": [
+    {
+      "scenarioId": "S1",
+      "timedRunCount": 5,
+      "meanElapsedMs": 14127.847100000003,
+      "medianElapsedMs": 14058.8985,
+      "meanThroughputSamplesPerSec": 33.975452636375145,
+      "medianSpeedupVsS1": null,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "C2",
+      "timedRunCount": 5,
+      "meanElapsedMs": 7281.41302,
+      "medianElapsedMs": 7248.4552,
+      "meanThroughputSamplesPerSec": 65.92127086893363,
+      "medianSpeedupVsS1": 1.940503285922873,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "C4",
+      "timedRunCount": 5,
+      "meanElapsedMs": 4047.7366200000006,
+      "medianElapsedMs": 4033.9215,
+      "meanThroughputSamplesPerSec": 118.58479072682351,
+      "medianSpeedupVsS1": 3.5063757689752815,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "C8",
+      "timedRunCount": 5,
+      "meanElapsedMs": 2688.2995600000004,
+      "medianElapsedMs": 2693.2119,
+      "meanThroughputSamplesPerSec": 178.55153017247824,
+      "medianSpeedupVsS1": 5.245931171414158,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "B1",
+      "timedRunCount": 5,
+      "meanElapsedMs": 14115.687419999998,
+      "medianElapsedMs": 14122.1932,
+      "meanThroughputSamplesPerSec": 34.00472011868906,
+      "medianSpeedupVsS1": 1.0057964428341752,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "B8",
+      "timedRunCount": 5,
+      "meanElapsedMs": 13696.993259999997,
+      "medianElapsedMs": 13719.1693,
+      "meanThroughputSamplesPerSec": 35.04418750075373,
+      "medianSpeedupVsS1": 1.0242043590787964,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "B16",
+      "timedRunCount": 5,
+      "meanElapsedMs": 13666.177780000002,
+      "medianElapsedMs": 13619.32,
+      "meanThroughputSamplesPerSec": 35.12320765374969,
+      "medianSpeedupVsS1": 1.0325290490885535,
+      "allRepetitionsSummaryEligible": true
+    },
+    {
+      "scenarioId": "B32",
+      "timedRunCount": 5,
+      "meanElapsedMs": 13910.22146,
+      "medianElapsedMs": 13772.5007,
+      "meanThroughputSamplesPerSec": 34.50699914306037,
+      "medianSpeedupVsS1": 1.0367607376962684,
+      "allRepetitionsSummaryEligible": true
+    }
+  ],
+  "speedup": [
+    {
+      "repetition": 0,
+      "scenarioId": "C2",
+      "included": true,
+      "speedup": 1.9853365570541743,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 0,
+      "scenarioId": "C4",
+      "included": true,
+      "speedup": 3.5531849343126782,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 0,
+      "scenarioId": "C8",
+      "included": true,
+      "speedup": 5.321998280194737,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 0,
+      "scenarioId": "B1",
+      "included": true,
+      "speedup": 1.0110128857531957,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 0,
+      "scenarioId": "B8",
+      "included": true,
+      "speedup": 1.0523460025200029,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 0,
+      "scenarioId": "B16",
+      "included": true,
+      "speedup": 1.055549501256517,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 0,
+      "scenarioId": "B32",
+      "included": true,
+      "speedup": 1.0407165272462102,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 1,
+      "scenarioId": "C2",
+      "included": true,
+      "speedup": 1.9229810177317643,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 1,
+      "scenarioId": "C4",
+      "included": true,
+      "speedup": 3.4184471667423297,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 1,
+      "scenarioId": "C8",
+      "included": true,
+      "speedup": 5.245931171414158,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 1,
+      "scenarioId": "B1",
+      "included": true,
+      "speedup": 0.9954283446568342,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 1,
+      "scenarioId": "B8",
+      "included": true,
+      "speedup": 1.0240450449438478,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 1,
+      "scenarioId": "B16",
+      "included": true,
+      "speedup": 1.0301245314571004,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 1,
+      "scenarioId": "B32",
+      "included": true,
+      "speedup": 0.9377149128103047,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 2,
+      "scenarioId": "C2",
+      "included": true,
+      "speedup": 1.9505126416453535,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 2,
+      "scenarioId": "C4",
+      "included": true,
+      "speedup": 3.46530804265145,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 2,
+      "scenarioId": "C8",
+      "included": true,
+      "speedup": 5.195140339158631,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 2,
+      "scenarioId": "B1",
+      "included": true,
+      "speedup": 1.0057964428341752,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 2,
+      "scenarioId": "B8",
+      "included": true,
+      "speedup": 1.0412848244569524,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 2,
+      "scenarioId": "B16",
+      "included": true,
+      "speedup": 1.0380990754310788,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 2,
+      "scenarioId": "B32",
+      "included": true,
+      "speedup": 1.0235919341016104,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 3,
+      "scenarioId": "C2",
+      "included": true,
+      "speedup": 1.903018002052199,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 3,
+      "scenarioId": "C4",
+      "included": true,
+      "speedup": 3.5063757689752815,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 3,
+      "scenarioId": "C8",
+      "included": true,
+      "speedup": 5.214307392816725,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 3,
+      "scenarioId": "B1",
+      "included": true,
+      "speedup": 1.0062288225380165,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 3,
+      "scenarioId": "B8",
+      "included": true,
+      "speedup": 1.015794941434725,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 3,
+      "scenarioId": "B16",
+      "included": true,
+      "speedup": 1.0130707462479704,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 3,
+      "scenarioId": "B32",
+      "included": true,
+      "speedup": 1.047461306944022,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 4,
+      "scenarioId": "C2",
+      "included": true,
+      "speedup": 1.940503285922873,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 4,
+      "scenarioId": "C4",
+      "included": true,
+      "speedup": 3.510153871642264,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 4,
+      "scenarioId": "C8",
+      "included": true,
+      "speedup": 5.300510898006937,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 4,
+      "scenarioId": "B1",
+      "included": true,
+      "speedup": 0.98601605964833,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 4,
+      "scenarioId": "B8",
+      "included": true,
+      "speedup": 1.0242043590787964,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 4,
+      "scenarioId": "B16",
+      "included": true,
+      "speedup": 1.0325290490885535,
+      "exclusionReason": "None"
+    },
+    {
+      "repetition": 4,
+      "scenarioId": "B32",
+      "included": true,
+      "speedup": 1.0367607376962684,
+      "exclusionReason": "None"
+    }
+  ],
+  "speedupExclusionSummary": "valid_pairs=35; excluded_missing_timing=0; excluded_invalid_or_missing_s1=0; excluded_invalid_scenario=0",
+  "preparationSeconds": 70.1180563,
+  "preparationSamplesProcessed": 2400,
+  "environment": {
+    "acPowerOnline": true,
+    "bestPerformanceSatisfied": true,
+    "machineName": "TARH-MOAMER-LPT"
+  }
+}

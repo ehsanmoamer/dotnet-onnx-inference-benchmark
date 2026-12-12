@@ -11,7 +11,8 @@ using ParallelInferenceResearch.Validation;
 // Explicit reference create/regenerate and load/repeatability are separate CLI modes.
 // --generate-dataset writes a synthetic dataset (WP1 infrastructure).
 // --estimate-n runs WP3 Sequential duration estimation / N-selection (not an official benchmark).
-// Official benchmarks and tolerance calibration are not executed by default.
+// --m7-dry-run exercises M7 gates/manifests/persistence without official timed Execute.
+// Official benchmarks and tolerance calibration observation execution are not authorized by default.
 
 try
 {
@@ -35,8 +36,73 @@ static int Run(string[] args)
         AppMode.CheckRepeatability => RunRepeatability(options),
         AppMode.GenerateDataset => RunGenerateDataset(options),
         AppMode.EstimateN => RunEstimateN(options),
+        AppMode.M7DryRun => RunM7DryRun(options),
         _ => throw new InvalidOperationException($"Unknown mode {options.Mode}.")
     };
+}
+
+static int RunM7DryRun(CliOptions options)
+{
+    Console.WriteLine("M7 official runner dry-run (non-performance)");
+    Console.WriteLine("Does NOT invoke official timed Execute, calibration observations, B1 generation, or G8 campaign.");
+    Console.WriteLine();
+
+    var repoRoot = FindRepoRoot();
+    var modelPath = ResolveModelPath(options.ModelPath);
+    var datasetPath = options.DatasetPath
+        ?? Path.Combine(repoRoot, FrozenDatasetIdentity.DefaultRelativeBinaryPath);
+    var referenceDir = options.ReferenceDirectory
+        ?? Path.Combine(repoRoot, "results", "references", "b1-n480");
+    var outRoot = options.OutputDirectory
+        ?? Path.Combine(repoRoot, "results", "processed", "m7-dry-run");
+    var readinessPath = options.EvidencePath
+        ?? Path.Combine(outRoot, "g8-readiness-report.json");
+
+    var result = OfficialBenchmarkRunner.Run(new OfficialCampaignOptions
+    {
+        ModelPath = modelPath,
+        DatasetPath = datasetPath,
+        ReferenceDirectory = referenceDir,
+        RawOutputDirectory = Path.Combine(outRoot, "raw"),
+        ValidationOutputDirectory = Path.Combine(outRoot, "validation"),
+        ManifestOutputDirectory = Path.Combine(outRoot, "manifests"),
+        FrozenTolerancePolicyPath = options.TolerancePolicyPath,
+        GitHead = TryReadGitHead(repoRoot),
+        DryRun = true,
+        AuthorizeOfficialTimedCampaign = false,
+        OperatorNotes = options.OperatorNotes
+    });
+
+    Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(readinessPath))!);
+    File.WriteAllText(readinessPath, result.Readiness.ToJson());
+
+    Console.WriteLine($"runId={result.RunId}");
+    Console.WriteLine($"outcome={result.Outcome}");
+    Console.WriteLine($"aborted={result.Aborted}");
+    Console.WriteLine($"officialTimedExecuteInvoked={result.OfficialTimedExecuteInvoked}");
+    Console.WriteLine($"manifestCount={result.ManifestPaths.Count}");
+    Console.WriteLine($"rawPerformanceRows={result.RawPaths.Count}");
+    Console.WriteLine($"readinessReport={readinessPath}");
+    foreach (var note in result.DiagnosticNotes)
+    {
+        Console.WriteLine($"  note: {note}");
+    }
+
+    foreach (var gate in result.Readiness.Gates.Values.OrderBy(g => g.GateId))
+    {
+        Console.WriteLine($"  {gate.GateId}: {(gate.Passed ? "PASS" : "BLOCKED")} — {gate.Detail}");
+    }
+
+    Console.WriteLine();
+    Console.WriteLine(result.Readiness.Disclaimer);
+    if (result.OfficialTimedExecuteInvoked)
+    {
+        throw new InvalidOperationException("Dry-run incorrectly invoked official timed Execute.");
+    }
+
+    var hardGateFailed = result.Readiness.Gates.Values.Any(g =>
+        (g.GateId is "G1" or "G2" or "G3") && !g.Passed);
+    return hardGateFailed ? 2 : 0;
 }
 
 static int RunEstimateN(CliOptions options)
@@ -222,26 +288,46 @@ static int RunCreateReference(CliOptions options, bool allowReplace)
     Require(options.ReferenceDirectory, "--reference-dir");
 
     var modelPath = ResolveModelPath(options.ModelPath);
-    using var sessionOptions = ModelContract.CreateApprovedSessionOptions();
-    using var session = new InferenceSession(modelPath, sessionOptions);
+    using var approved = ApprovedInferenceSession.Create(modelPath);
+    approved.GetOrtHandles(out var session, out _);
     if (!ValidateInterface(session.InputMetadata, session.OutputMetadata))
     {
         return 1;
     }
 
-    var contract = ModelContract.FromSession(modelPath, session);
-    var dataset = FlatFloat32Dataset.Load(options.DatasetPath!, contract.InputElementsPerSample);
+    // Prefer frozen identity gate when the caller points at the normative N=480 file.
+    FlatFloat32Dataset dataset;
+    if (string.Equals(
+            Path.GetFileName(options.DatasetPath),
+            Path.GetFileName(FrozenDatasetIdentity.DefaultRelativeBinaryPath),
+            StringComparison.OrdinalIgnoreCase))
+    {
+        dataset = FrozenDatasetIdentity.LoadAndRequire(
+            options.DatasetPath!,
+            approved.Contract.InputElementsPerSample).Dataset;
+    }
+    else
+    {
+        dataset = FlatFloat32Dataset.Load(options.DatasetPath!, approved.Contract.InputElementsPerSample);
+        ExecutorPreconditions.RequireOnDiskDatasetIdentity(dataset);
+    }
+
     Console.WriteLine($"Creating B1 reference from dataset SHA-256={dataset.Sha256}, N={dataset.SampleCount}");
     Console.WriteLine("This is an explicit untimed operation. It is not an official benchmark.");
+    Console.WriteLine(allowReplace
+        ? "Regenerate mode: explicit replacement authorized by CLI flag only."
+        : "Create mode: will refuse to overwrite an existing valid reference.");
 
-    // B1 reference uses BatchStrategyExecutor (batch size 1) via BatchSizeOneExecutor facade.
-    var logits = BatchSizeOneExecutor.ExecuteToNewArray(session, sessionOptions, contract, dataset);
-    var expectations = BuildExpectations(contract, dataset);
-    using var store = OutputReferenceStore.CreateOrRegenerate(
+    var requireFrozen = string.Equals(
+        Path.GetFileName(options.DatasetPath),
+        Path.GetFileName(FrozenDatasetIdentity.DefaultRelativeBinaryPath),
+        StringComparison.OrdinalIgnoreCase);
+    using var store = B1ReferenceWorkflow.Create(
+        approved,
+        dataset,
         options.ReferenceDirectory!,
-        logits,
-        expectations,
-        allowReplaceExisting: allowReplace);
+        allowReplaceExisting: allowReplace,
+        requireFrozenN480Identity: requireFrozen);
 
     Console.WriteLine($"Reference written. binaryFile={store.Metadata.BinaryFile}");
     Console.WriteLine($"binarySha256={store.BinarySha256}");
@@ -255,13 +341,23 @@ static int RunLoadReference(CliOptions options)
     Require(options.ReferenceDirectory, "--reference-dir");
 
     var modelPath = ResolveModelPath(options.ModelPath);
-    using var sessionOptions = ModelContract.CreateApprovedSessionOptions();
-    using var session = new InferenceSession(modelPath, sessionOptions);
-    var contract = ModelContract.FromSession(modelPath, session);
-    var dataset = FlatFloat32Dataset.Load(options.DatasetPath!, contract.InputElementsPerSample);
-    var expectations = BuildExpectations(contract, dataset);
+    using var approved = ApprovedInferenceSession.Create(modelPath);
+    FlatFloat32Dataset dataset;
+    if (string.Equals(
+            Path.GetFileName(options.DatasetPath),
+            Path.GetFileName(FrozenDatasetIdentity.DefaultRelativeBinaryPath),
+            StringComparison.OrdinalIgnoreCase))
+    {
+        dataset = FrozenDatasetIdentity.LoadAndRequire(
+            options.DatasetPath!,
+            approved.Contract.InputElementsPerSample).Dataset;
+    }
+    else
+    {
+        dataset = FlatFloat32Dataset.Load(options.DatasetPath!, approved.Contract.InputElementsPerSample);
+    }
 
-    using var store = OutputReferenceStore.LoadVerified(options.ReferenceDirectory!, expectations);
+    using var store = B1ReferenceWorkflow.LoadVerified(approved, dataset, options.ReferenceDirectory!);
     Console.WriteLine("Reference load: PASS");
     Console.WriteLine($"binarySha256={store.BinarySha256}");
     Console.WriteLine($"sampleCount={store.SampleCount}");
@@ -275,16 +371,13 @@ static int RunRepeatability(CliOptions options)
     Require(options.ReferenceDirectory, "--reference-dir");
 
     var modelPath = ResolveModelPath(options.ModelPath);
-    using var sessionOptions = ModelContract.CreateApprovedSessionOptions();
-    using var session = new InferenceSession(modelPath, sessionOptions);
-    var contract = ModelContract.FromSession(modelPath, session);
-    var dataset = FlatFloat32Dataset.Load(options.DatasetPath!, contract.InputElementsPerSample);
-    var expectations = BuildExpectations(contract, dataset);
+    using var approved = ApprovedInferenceSession.Create(modelPath);
+    var dataset = FlatFloat32Dataset.Load(options.DatasetPath!, approved.Contract.InputElementsPerSample);
 
-    using var store = OutputReferenceStore.LoadVerified(options.ReferenceDirectory!, expectations);
+    using var store = B1ReferenceWorkflow.LoadVerified(approved, dataset, options.ReferenceDirectory!);
 
     // Independent untimed B1 into a throwaway buffer — never compare the store to itself.
-    var candidate = BatchSizeOneExecutor.ExecuteToNewArray(session, sessionOptions, contract, dataset);
+    var candidate = BatchSizeOneExecutor.ExecuteToNewArray(approved, dataset);
     var policy = TolerancePolicy.Pending;
     if (options.Atol is not null && options.Rtol is not null)
     {
@@ -324,23 +417,6 @@ static int RunRepeatability(CliOptions options)
 
     return report.IsSummaryEligible ? 0 : 1;
 }
-
-static ReferenceIdentityExpectations BuildExpectations(ModelContract contract, FlatFloat32Dataset dataset) =>
-    new()
-    {
-        ModelFile = contract.ModelFileName,
-        ModelSha256 = contract.ModelSha256,
-        DatasetSha256 = dataset.Sha256,
-        SampleCount = dataset.SampleCount,
-        OutputWidth = contract.OutputWidth,
-        DatasetSeed = null,
-        DatasetPrngAlgorithm = null,
-        OnnxRuntimeVersion = contract.OnnxRuntimeVersion,
-        DotnetRuntimeVersion = Environment.Version.ToString(),
-        ExecutionProvider = contract.ExecutionProvider,
-        SessionConfiguration = contract.SessionConfiguration,
-        OutputTensorName = contract.OutputName
-    };
 
 static void Require(string? value, string name)
 {
@@ -540,7 +616,8 @@ enum AppMode
     LoadReference,
     CheckRepeatability,
     GenerateDataset,
-    EstimateN
+    EstimateN,
+    M7DryRun
 }
 
 sealed class CliOptions
@@ -551,6 +628,8 @@ sealed class CliOptions
     public string? ReferenceDirectory { get; init; }
     public string? OutputDirectory { get; init; }
     public string? EvidencePath { get; init; }
+    public string? TolerancePolicyPath { get; init; }
+    public string? OperatorNotes { get; init; }
     public int? SampleCount { get; init; }
     public double? Atol { get; init; }
     public double? Rtol { get; init; }
@@ -563,6 +642,8 @@ sealed class CliOptions
         string? referenceDir = null;
         string? outputDir = null;
         string? evidencePath = null;
+        string? tolerancePolicyPath = null;
+        string? operatorNotes = null;
         int? sampleCount = null;
         double? atol = null;
         double? rtol = null;
@@ -590,6 +671,9 @@ sealed class CliOptions
                 case "--estimate-n":
                     mode = AppMode.EstimateN;
                     break;
+                case "--m7-dry-run":
+                    mode = AppMode.M7DryRun;
+                    break;
                 case "--model":
                     model = RequireValue(args, ref i, arg);
                     break;
@@ -604,6 +688,12 @@ sealed class CliOptions
                     break;
                 case "--evidence":
                     evidencePath = RequireValue(args, ref i, arg);
+                    break;
+                case "--tolerance-policy":
+                    tolerancePolicyPath = RequireValue(args, ref i, arg);
+                    break;
+                case "--operator-notes":
+                    operatorNotes = RequireValue(args, ref i, arg);
                     break;
                 case "--sample-count":
                     sampleCount = int.Parse(RequireValue(args, ref i, arg));
@@ -641,6 +731,8 @@ sealed class CliOptions
             ReferenceDirectory = referenceDir,
             OutputDirectory = outputDir,
             EvidencePath = evidencePath,
+            TolerancePolicyPath = tolerancePolicyPath,
+            OperatorNotes = operatorNotes,
             SampleCount = sampleCount,
             Atol = atol,
             Rtol = rtol
@@ -668,11 +760,14 @@ sealed class CliOptions
         Console.WriteLine("  --check-repeatability     Independent B1 vs stored reference");
         Console.WriteLine("  --generate-dataset        Write deterministic float32 NCHW dataset + sidecar");
         Console.WriteLine("  --estimate-n              WP3 Sequential duration estimation / N-selection (not official benchmark)");
+        Console.WriteLine("  --m7-dry-run              M7 structural dry-run (no official timed Execute / no G8 campaign)");
         Console.WriteLine("  --model <path>            ONNX model path");
         Console.WriteLine("  --dataset <path>          Existing float32 NCHW dataset file (or Pilot-256 path for --estimate-n)");
         Console.WriteLine("  --reference-dir <path>    Directory for reference-b1 artifacts");
-        Console.WriteLine("  --out-dir <path>          Output directory for --generate-dataset / datasets dir for --estimate-n");
-        Console.WriteLine("  --evidence <path>         Evidence JSON path for --estimate-n");
+        Console.WriteLine("  --out-dir <path>          Output directory for --generate-dataset / datasets dir for --estimate-n / M7 dry-run");
+        Console.WriteLine("  --evidence <path>         Evidence JSON path for --estimate-n or G8 readiness for --m7-dry-run");
+        Console.WriteLine("  --tolerance-policy <path> Frozen tolerance policy JSON (load/verify only)");
+        Console.WriteLine("  --operator-notes <text>   Optional operator environment notes (RD-7)");
         Console.WriteLine("  --sample-count <n>        Sample count for --generate-dataset");
         Console.WriteLine("  --atol / --rtol           Optional probe values for repeatability only");
     }
